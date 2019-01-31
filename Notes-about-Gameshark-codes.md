@@ -143,12 +143,12 @@ Button Activators
 | Zero point | 00 | 00
 | Maximum | 7F (right) | 7F (up) |
 
-Typical byte order in memory for activators.   FF010401 tracks if a controller is plugged in.  (Source: N64 Activators - A Slightly More Techy Method ~by Viper187 http://viper.shadowflareindustries.com/?file=hackv500c.html&cat=hax0r)
+Typical byte order in memory for activators.  Sets of activators for each player are 8 bytes apart.  Find player 1's activators and then add 8 bytes to the memory address location for player 2, 16 bytes for player 3, and 24 bytes for player 4.    FF010401 tracks if a controller is plugged in.  It is possible to search for this to easily find the activators (Hex to decimal: FF01=65281, 0401= 1025)  (Source: N64 Activators - A Slightly More Techy Method ~by Viper187 http://viper.shadowflareindustries.com/?file=hackv500c.html&cat=hax0r)
 
-|Byte 0 | Byte 1 | Byte 2 | Byte 3 | Byte 4 | Byte 5 | Byte 6 | Byte 7 | 
-| - | - | - | - | - | - | - | - |
-| FF | 01 | 04 | 01 | P1 Button 1 | P1 Button 2 | P1 C-stick 1 (x-axis) | P1 C-stick 2 (y-axis) |
-| FF | 01 | 04 | 01 | P2 Button 1 | P2 Button 2 | P2 C-stick 1 (x-axis) | P2 C-stick 2 (y-axis) |
-| FF | 01 | 04 | 01 | P3 Button 1 | P3 Button 2 | P3 C-stick 1 (x-axis) | P3 C-stick 2 (y-axis) |
-| FF | 01 | 04 | 01 | P4 Button 1 | P4 Button 2 | P4 C-stick 1 (x-axis) | P4 C-stick 2 (y-axis) |
-| FE | 00 | 00 | 00 | - | - | - | - |
+|Byte 0 | Byte 1 | Byte 2 | Byte 3 | Byte 4 | Byte 5 | Byte 6 | Byte 7 |  | Bytes Offset from P1 | 
+| - | - | - | - | - | - | - | - | - |  - |
+| FF | 01 | 04 | 01 | P1 Button 1 | P1 Button 2 | P1 C-stick 1 (x-axis) | P1 C-stick 2 (y-axis) | | 0 |
+| FF | 01 | 04 | 01 | P2 Button 1 | P2 Button 2 | P2 C-stick 1 (x-axis) | P2 C-stick 2 (y-axis) | | +8 |
+| FF | 01 | 04 | 01 | P3 Button 1 | P3 Button 2 | P3 C-stick 1 (x-axis) | P3 C-stick 2 (y-axis) | | +16 |
+| FF | 01 | 04 | 01 | P4 Button 1 | P4 Button 2 | P4 C-stick 1 (x-axis) | P4 C-stick 2 (y-axis) | | +24 |
+| FE | 00 | 00 | 00 | - | - | - | - | | - |
