@@ -14,5 +14,6 @@ You can also combine it with other equal to (D0 or D1) conditionals like so:
     8XYYYYYY ZZZZ
 
 As an example, you can make player 1 hop repeatedly with the following code:
+
     D018D3FB 0005 //If heartbeat == 05
     80196505 0010 //Set button activator 2 for player 1 to press R to hop
