@@ -9,7 +9,7 @@ This is very useful because you can execute repeated events that turn on/off usi
 
 You can also combine it with other equal to (D0 or D1) conditionals like so:
 
-    DABBBBB CCCC
+    DABBBBBB CCCC
     D018D3FB 0005
     8XYYYYYY ZZZZ
 
