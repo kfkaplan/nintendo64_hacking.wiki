@@ -113,7 +113,7 @@ XOR:
 
 # Button and control stick activation codes
 
-Activator values from from https://doc.kodewerx.org/hacking_n64.html
+Activator values source: https://doc.kodewerx.org/hacking_n64.html
 
 Button Activators
 
@@ -143,7 +143,7 @@ Button Activators
 | Zero point | 00 | 00
 | Maximum | 7F (right) | 7F (up) |
 
-Typical byte order in memory for activators.   FF010401 tracks if a controller is plugged in.  (see N64 Activators - A Slightly More Techy Method ~by Viper187 in http://viper.shadowflareindustries.com/?file=hackv500c.html&cat=hax0r)
+Typical byte order in memory for activators.   FF010401 tracks if a controller is plugged in.  (Source: N64 Activators - A Slightly More Techy Method ~by Viper187 http://viper.shadowflareindustries.com/?file=hackv500c.html&cat=hax0r)
 
 |Byte 0 | Byte 1 | Byte 2 | Byte 3 | Byte 4 | Byte 5 | Byte 6 | Byte 7 | 
 | - | - | - | - | - | - | - | - |
