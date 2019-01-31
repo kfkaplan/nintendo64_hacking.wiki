@@ -99,11 +99,11 @@ OR EXECUTING MULTIPLE LINES:
 XOR:
 
     80AAAAAA 0000 //AAAAAA is an unused mem address set to 00 by default, this acts as the value for checking if the OR is true or not
-    D0CCCCC 00DD //If CCCCCC == DD
+    D0CCCCCC 00DD //If CCCCCC == DD
     80AAAAAA 0001 //Set AAAAAA to 01
     D0EEEEEE 00FF  //if EEEEEE == FF
     80AAAAAA 0001 //Set AAAAAA to 01
-    D0CCCCC 00DD //If CCCCCC == DD and…
+    D0CCCCCC 00DD //If CCCCCC == DD and…
     D0EEEEEE 00FF  //if EEEEEE == FF
     80AAAAAA 0001 //Set AAAAAA to 00
     D0AAAAAA 0001 //If AAAAAA == 01 (CCCCCC == DD XOR EEEEEE == FF)
