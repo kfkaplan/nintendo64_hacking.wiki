@@ -110,3 +110,45 @@ XOR:
     80GGGGGG 00FF //Set GGGGGG to 01
     D0AAAAAA 0001 //If AAAAAA == 01….
     …execute more lines if you want….
+
+# Button and control stick activation codes
+
+Activator values from from https://doc.kodewerx.org/hacking_n64.html
+
+Button Activators
+
+| Hex Byte 1 | Hex Byte 2 | Decimal Byte 1 | Decimal Byte 2 | Button      |
+|-|-|-|-|-|
+| 00 | 00 | 0 | 0 | No buttons |
+| 01 | 00 | 1 | 0 | D-Pad Right |
+| 02 | 00 | 2 | 0 | D-Pad Left |
+| 04 | 00 | 4 | 0 | D-Pad Down |
+| 08 | 00 | 8 | 0 | D-Pad Up |
+| 10 | 00 | 16 | 0 | Start |
+| 20 | 00 | 32 | 0 | Z |
+| 40 | 00 | 64 | 0 | B |
+| 80 | 00 | 128 | 0 | A |
+| 00 | 01 | 0 | 1 | C-Right |
+| 00 | 02 | 0 | 2 | C-Left |
+| 00 | 04 | 0 | 4 | C-Down |
+| 00 | 08 | 0 | 8 | C-Up |
+| 00 | 10 | 0 | 16 | R |
+| 00 | 20 | 0 | 32 | L |
+
+1 Byte Control Stick Activators (Most Games)
+
+| | x-axis | y-axis | 
+| - | - | - |
+| Minimum  | 80 (left) | 80 (down) |
+| Zero point | 00 | 00
+| Maximum | 7F (right) | 7F (up) |
+
+Typical byte order in memory for activators.   FF010401 tracks if a controller is plugged in.  (see N64 Activators - A Slightly More Techy Method ~by Viper187 in http://viper.shadowflareindustries.com/?file=hackv500c.html&cat=hax0r)
+
+|Byte 0 | Byte 1 | Byte 2 | Byte 3 | Byte 4 | Byte 5 | Byte 6 | Byte 7 | 
+| - | - | - | - | - | - | - | - |
+| FF | 01 | 04 | 01 | P1 Button 1 | P1 Button 2 | P1 C-stick 1 (x-axis) | P1 C-stick 2 (y-axis) |
+| FF | 01 | 04 | 01 | P2 Button 1 | P2 Button 2 | P2 C-stick 1 (x-axis) | P2 C-stick 2 (y-axis) |
+| FF | 01 | 04 | 01 | P3 Button 1 | P3 Button 2 | P3 C-stick 1 (x-axis) | P3 C-stick 2 (y-axis) |
+| FF | 01 | 04 | 01 | P4 Button 1 | P4 Button 2 | P4 C-stick 1 (x-axis) | P4 C-stick 2 (y-axis) |
+| FE | 00 | 00 | 00 | - | - | - | - |
