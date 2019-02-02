@@ -29,7 +29,7 @@ This was my attempt to fix the spin the c-stick minigames that ruin controllers 
     D00ED3F4 0005 //if d-pad right down
     810ED3F6 7F80 //c-stick right down
     D00ED3F4 0006 //if d-pad left down
-     810ED3F6 8080 //c-stick left down
+    810ED3F6 8080 //c-stick left down
 
     //Player 2
     D00ED3FC 0001 //if d-pad right
