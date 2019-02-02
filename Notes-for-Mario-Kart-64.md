@@ -40,3 +40,21 @@ The 2 byte version RNG activation code triggers a random event about 1-2 times p
 
 Multiple activators with the same 80 or 81 memory write but pointing to different RNG values with the D0 or D1 conditional will increase the chance of an event occurring.
     
+# States
+
+Source: http://tasvideos.org/GameResources/N64/MarioKart64.html
+
+Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated the memory locations for all Players/CPUS.
+
+| Player | Mem. loc. | | | | | |
+| - | - | - | - | - | - | - |
+| Player 1 | 0F6AD4 | 0F6A4C | 00F6A4D | 0F6A4E | 0F6A4F | 0F6A5A | 0F6A5B |
+| Player 2 | 0F78AC | 0F7824 | 0F7825 | 0F7826 | 0F7827 | 0F7832 | 0F7833 |
+| Player 3 | 0F8684 | 0F85FC | 0F85FD | 0F85FE | 0F85FF | 0F860A | 0F860B |
+| Player 4 | 0F945C | 0F93D4 | 0F93D5 | 0F93D6 | 0F93D7 | 0F93E2 | 0F93E3 |
+| CPU 5 | 0FA234 | 0FA1AC | 0FA1AD | 0FA1AE | 0FA1AF | 0FA1BA | 0FA1BB |
+| CPU 6 | 0FB00C | 0FAF84 | 0FAF85 | 0FAF86 | 0FAF87 | 0FAF92 | 0FAF93 |
+| CPU 7 | 0FBD5C | 0FCB34 | 0FBD5D | 0FBD5E | 0FBD5F | 0FBD6A | 0FBD6B |
+| CPU 8 | 0FCBBC | 0FD90C | 0FCB35 | 0FCB36 | 0FCB37 | 0FCB42 | 0FCB43 |
+| - | - | - | - | - | - | - |
+| 80 (128) | unknown | Boo active | Large feather jump active | Dazed (e.g. penguin hit) | Spin-out (hit object) | unknown | Frozen |
