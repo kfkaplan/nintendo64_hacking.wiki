@@ -66,3 +66,14 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | 04 (4) | Spin-out bonk (activates 8) | Flattened |unknown | Tumble rotation (momentum) | Zipper boost | unknown | Low opacity (Lakitu fade-out) |
 | 02 (2) | Ghost activation smoke | Directional tumble (i.e. green shell)| Slightly off ground | Star power	Jumped (pressed "R") | unknown | Lakitu holding |
 | 01 (1) | Big jump landing smoke | Vertical tumble (i.e. fake item box)| Wall tumble | MT boost active | Braking | Over water/lava/space | Water (out of bounds)|
+
+| Player | Mem. loc. | | | | | |
+| - | - | - | - | - | - | - |
+| Player 1 | 0F6AD4 | 0F6A4C | 00F6A4D | 0F6A4E | 0F6A4F | 0F6A5A | 0F6A5B |
+| Player 2 | 0F78AC | 0F7824 | 0F7825 | 0F7826 | 0F7827 | 0F7832 | 0F7833 |
+| Player 3 | 0F8684 | 0F85FC | 0F85FD | 0F85FE | 0F85FF | 0F860A | 0F860B |
+| Player 4 | 0F945C | 0F93D4 | 0F93D5 | 0F93D6 | 0F93D7 | 0F93E2 | 0F93E3 |
+| CPU 5 | 0FA234 | 0FA1AC | 0FA1AD | 0FA1AE | 0FA1AF | 0FA1BA | 0FA1BB |
+| CPU 6 | 0FB00C | 0FAF84 | 0FAF85 | 0FAF86 | 0FAF87 | 0FAF92 | 0FAF93 |
+| CPU 7 | 0FBD5C | 0FCB34 | 0FBD5D | 0FBD5E | 0FBD5F | 0FBD6A | 0FBD6B |
+| CPU 8 | 0FCBBC | 0FD90C | 0FCB35 | 0FCB36 | 0FCB37 | 0FCB42 | 0FCB43 |
