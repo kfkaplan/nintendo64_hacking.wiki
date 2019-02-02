@@ -58,7 +58,96 @@ This is the culmination of my research into the game's RNG and state activators.
     D02BA290 0028 //IF RNG == 28
     800F854F 0002 //Mole hit
 
+    //Player/CPU 4
+    D02BA290 0031 //IF RNG == 31
+    800F9326 0002 //Mushroom boost
+    D02BA290 0032 //IF RNG == 32
+    800F9327 0080 //Spinout (save)
+    D02BA290 0033 //IF RNG == 33
+    800F9324 0001 //Shell hit
+    D02BA290 0034 //IF RNG == 34
+    800F9325 0002 //Large feather jump
+    D02BA290 0035 //IF RNG == 35
+    800F9324 0002 //Start boost
+    D02BA290 0036 //IF RNG == 36
+    800F9326 0010 //Small feather jump
+    D02BA290 0037 //IF RNG == 37
+    800F9325 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0038 //IF RNG == 38
+    800F9327 0002 //Mole hit
 
+    //CPU 5
+    D02BA290 0041 //IF RNG == 41
+    800FA0FE 0002 //Mushroom boost
+    D02BA290 0042 //IF RNG == 42
+    800FA0FF 0080 //Spinout (save)
+    D02BA290 0043 //IF RNG == 43
+    800FA0FC 0001 //Shell hit
+    D02BA290 0044 //IF RNG == 44
+    800FA0FD 0002 //Large feather jump
+    D02BA290 0045 //IF RNG == 45
+    800FA0FC 0002 //Start boost
+    D02BA290 0046 //IF RNG == 46
+    800FA0FE 0010 //Small feather jump
+    D02BA290 0047 //IF RNG == 47
+    800FA0FD 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0048 //IF RNG == 48
+    800FA0FF 0002 //Mole hit
+
+    //CPU 6
+    D02BA290 0051 //IF RNG == 51
+    800FAED6 0002 //Mushroom boost
+    D02BA290 0052 //IF RNG == 52
+    800FAED7 0080 //Spinout (save)
+    D02BA290 0053 //IF RNG == 53
+    800FAED4 0001 //Shell hit
+    D02BA290 0054 //IF RNG == 54
+    800FAED5 0002 //Large feather jump
+    D02BA290 0055 //IF RNG == 55
+    800FAED4 0002 //Start boost
+    D02BA290 0056 //IF RNG == 56
+    800FAED6 0010 //Small feather jump
+    D02BA290 0057 //IF RNG == 57
+    800FAED5 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0058 //IF RNG == 58
+    800FAED7 0002 //Mole hit
+
+
+    //CPU 7
+    D02BA290 0061 //IF RNG == 61
+    800FBCAE 0002 //Mushroom boost
+    D02BA290 0062 //IF RNG == 62
+    800FBCAF 0080 //Spinout (save)
+    D02BA290 0063 //IF RNG == 63
+    800FBCAC 0001 //Shell hit
+    D02BA290 0064 //IF RNG == 64
+    800FBCAD 0002 //Large feather jump
+    D02BA290 0065 //IF RNG == 65
+    800FBCAC 0002 //Start boost
+    D02BA290 0066 //IF RNG == 66
+    800FBCAE 0010 //Small feather jump
+    D02BA290 0067 //IF RNG == 67
+    800FBCAD 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0068 //IF RNG == 68
+    800FBCAF 0002 //Mole hit
+
+    //CPU 8
+    D02BA290 0071 //IF RNG == 71
+    800FCA86 0002 //Mushroom boost
+    D02BA290 0072 //IF RNG == 72
+    800FCA87 0080 //Spinout (save)
+    D02BA290 0073 //IF RNG == 73
+    800FCA84 0001 //Shell hit
+    D02BA290 0074 //IF RNG == 74
+    800FCA85 0002 //Large feather jump
+    D02BA290 0075 //IF RNG == 75
+    800FCA84 0002 //Start boost
+    D02BA290 0076 //IF RNG == 76
+    800FCA86 0010 //Small feather jump
+    D02BA290 0077 //IF RNG == 77
+    800FCA85 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0078 //IF RNG == 78
+    800FCA87 0002 //Mole hit
 
 # Fixes and Enhancements
 
