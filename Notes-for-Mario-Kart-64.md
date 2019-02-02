@@ -57,7 +57,7 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | CPU 7 | 0FBD5C | 0FCB34 | 0FBD5D | 0FBD5E | 0FBD5F | 0FBD6A | 0FBD6B |
 | CPU 8 | 0FCBBC | 0FD90C | 0FCB35 | 0FCB36 | 0FCB37 | 0FCB42 | 0FCB43 |
 | - | - | - | - | - | - | - |
-| Value | State | - | - | - | - | - |
+| **Value** | **State** | - | - | - | - | - |
 | 80 (128) | unknown | Boo active | Large feather jump active | Dazed (e.g. penguin hit) | Spin-out (hit object) | unknown | Frozen |
 | 40 (64) | Spin-out swerve | Struck by lightning | "Reverse" | unknown | Spin-out "WHIRRR!" | unknown | unknown |
 | 20 (32) | No kart roll | Outward sliding | Draft boost | Shrooming | AB Spinning | Dripping water | Defrosting |
@@ -67,8 +67,8 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | 02 (2) | Ghost activation smoke | Directional tumble (i.e. green shell)| Slightly off ground | Star power	Jumped (pressed "R") | unknown | Lakitu holding |
 | 01 (1) | Big jump landing smoke | Vertical tumble (i.e. fake item box)| Wall tumble | MT boost active | Braking | Over water/ lava/ space | Water (out of bounds)|
 
-| Player | Mem. loc. | | | | | |
-| - | - | - | - | - | - | - |
+| Player | Mem. loc. | | | |
+| - | - | - | - | - |
 | Player 1 | 0F699C | 0F699D | 0F699E | 0F699F |
 | Player 2 | 0F7774 | 0F7775 | 0F7776 | 0F7777 |
 | Player 3 | 0F854C | 0F854D | 0F854E | 0F854F |
@@ -77,13 +77,13 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | CPU 6 | 0FAED4 | 0FAED5 | 0FAED6 | 0FAED7 |
 | CPU 7 | 0FBCAC | 0FBCAD | 0FBCAE | 0FBCAF |
 | CPU 8 | 0FCA84 | 0FCA85 | 0FCA86 | 0FCA87 |
-| - | - | - | - | - | - | - |
-| Value | State Activator | - | - | - | - | - |
-80 (128) | unknown | Dash Zone activator | Weak shroom (unknown use) | Spinout start (save) |
-40 (64)	| unknown | Chomp/ train/ car/ bomb hit |  tumble activator| Lightning hit | unknown |
-20 (32) | unknown | Spiny/crab hit | Star | unknown |
-10 (16) | Spinout | unknown | Small feather jump activator | unknown | 
-08 (8) | unknown | Boat hit | Boo activator (translucent) | unknown |
-04 (4) | Boo activator (invisible) | Holding item(s) zoom out | unknown | Green shell hit |
-02 (2) | Start boost activator | Large feather jump activator | Shroom | Mole hit |
-01 (1) | Shell hit | unknown | Squished | Spinout |
+| - | - | - | - | - |
+| **Value** | **State Activator** | - | - | - | 
+| 80 (128) | unknown | Dash Zone activator | Weak shroom (unknown use) | Spinout start (save) |
+| 40 (64)	| unknown | Chomp/ train/ car/ bomb hit tumble activator| Lightning hit | unknown |
+| 20 (32) | unknown | Spiny/crab hit | Star | unknown |
+| 10 (16) | Spinout | unknown | Small feather jump activator | unknown | 
+| 08 (8) | unknown | Boat hit | Boo activator (translucent) | unknown |
+| 04 (4) | Boo activator (invisible) | Holding item(s) zoom out | unknown | Green shell hit |
+| 02 (2) | Start boost activator | Large feather jump activator | Shroom | Mole hit |
+| 01 (1) | Shell hit | unknown | Squished | Spinout |
