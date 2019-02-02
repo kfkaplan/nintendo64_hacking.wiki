@@ -65,7 +65,7 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | 08 (8) | Freeze kart in air (activates 32) | Un-flattening | Small feather jump active | Spin out (banana) | Off Ground | unknown | Stuck (out of bounds) |
 | 04 (4) | Spin-out bonk (activates 8) | Flattened |unknown | Tumble rotation (momentum) | Zipper boost | unknown | Low opacity (Lakitu fade-out) |
 | 02 (2) | Ghost activation smoke | Directional tumble (i.e. green shell)| Slightly off ground | Star power	Jumped (pressed "R") | unknown | Lakitu holding |
-| 01 (1) | Big jump landing smoke | Vertical tumble (i.e. fake item box)| Wall tumble | MT boost active | Braking | Over water/lava/space | Water (out of bounds)|
+| 01 (1) | Big jump landing smoke | Vertical tumble (i.e. fake item box)| Wall tumble | MT boost active | Braking | Over water/ lava/ space | Water (out of bounds)|
 
 | Player | Mem. loc. | | | | | |
 | - | - | - | - | - | - | - |
