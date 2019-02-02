@@ -1,3 +1,65 @@
+# Chaos Mode (v 1.0)
+
+This mode use the game's random number generator (RNG) to apply state activators to each character so that they will constantly spin, jump, boost, tumble, ect.   Have fun trying to race your friends.  Battle mode will lead to a quick death.  I decided to omit the star and ghost activators because they give you temporary invincibility to the random state effects. I have also omitted the lightning hits because they made it hard to drive anywhere.
+
+This is the culmination of my research into the game's RNG and state activators.  See my notes for how it all works: https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64
+
+    //Player 1
+    D02BA290 0001 //IF RNG == 01
+    800F699E 0002 //Mushroom boost
+    D02BA290 0002 //IF RNG == 02
+    800F699F 0080 //Spinout (save)
+    D02BA290 0003 //IF RNG == 03
+    800F699C 0001 //Shell hit
+    D02BA290 0004 //IF RNG == 04
+    800F699D 0002 //Large feather jump
+    D02BA290 0005 //IF RNG == 05
+    800F699C 0002 //Start boost
+    D02BA290 0006 //IF RNG == 06
+    800F699E 0010 //Small feather jump
+    D02BA290 0007 //IF RNG == 07
+    800F699D 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0008 //IF RNG == 08
+    800F699F 0002 //Mole hit
+
+    //Player/CPU 2
+    D02BA290 0011 //IF RNG == 11
+    800F7776 0002 //Mushroom boost
+    D02BA290 0012 //IF RNG == 12
+    800F7777 0080 //Spinout (save)
+    D02BA290 0013 //IF RNG == 13
+    800F7774 0001 //Shell hit
+    D02BA290 0014 //IF RNG == 14
+    800F7775 0002 //Large feather jump
+    D02BA290 0015 //IF RNG == 15
+    800F7774 0002 //Start boost
+    D02BA290 0016 //IF RNG == 16
+    800F7776 0010 //Small feather jump
+    D02BA290 0017 //IF RNG == 17
+    800F7775 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0018 //IF RNG == 18
+    800F7777 0002 //Mole hit
+    
+    //Player/CPU 3
+    D02BA290 0021 //IF RNG == 21
+    800F854E 0002 //Mushroom boost
+    D02BA290 0022 //IF RNG == 22
+    800F854F 0080 //Spinout (save)
+    D02BA290 0023 //IF RNG == 23
+    800F854C 0001 //Shell hit
+    D02BA290 0024 //IF RNG == 24
+    800F854D 0002 //Large feather jump
+    D02BA290 0025 //IF RNG == 25
+    800F854C 0002 //Start boost
+    D02BA290 0026 //IF RNG == 26
+    800F854E 0010 //Small feather jump
+    D02BA290 0027 //IF RNG == 27
+    800F854D 0010 //Spiny/Crab hit (spinout)
+    D02BA290 0028 //IF RNG == 28
+    800F854F 0002 //Mole hit
+
+
+
 # Fixes and Enhancements
 
 These are codes others have created that I have compiled here that enhance the game experience and help make the game feel more "complete."  I usually keep them on whenever playing Mario Kart 64 on my Nintendo 64.  I have done my best to track down the original sources for these codes, mostly on old web boards, and include links to sources when I can find them.
