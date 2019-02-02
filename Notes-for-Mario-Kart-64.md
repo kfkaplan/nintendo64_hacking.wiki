@@ -40,7 +40,7 @@ The 2 byte version RNG activation code triggers a random event about 1-2 times p
 
 Multiple activators with the same 80 or 81 memory write but pointing to different RNG values with the D0 or D1 conditional will increase the chance of an event occurring.
     
-# States
+# States and State Activators
 
 Original source: http://tasvideos.org/GameResources/N64/MarioKart64.html
 
