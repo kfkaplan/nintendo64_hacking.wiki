@@ -42,9 +42,9 @@ Multiple activators with the same 80 or 81 memory write but pointing to differen
     
 # States
 
-Source: http://tasvideos.org/GameResources/N64/MarioKart64.html
+Original source: http://tasvideos.org/GameResources/N64/MarioKart64.html
 
-Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated the memory locations for all Players/CPUS.
+Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated the memory locations for all Players/CPUS.  States add together.
 
 | Player | Mem. loc. | | | | | |
 | - | - | - | - | - | - | - |
@@ -58,3 +58,10 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | CPU 8 | 0FCBBC | 0FD90C | 0FCB35 | 0FCB36 | 0FCB37 | 0FCB42 | 0FCB43 |
 | - | - | - | - | - | - | - |
 | 80 (128) | unknown | Boo active | Large feather jump active | Dazed (e.g. penguin hit) | Spin-out (hit object) | unknown | Frozen |
+| 40 (64) | Spin-out swerve | Struck by lightning | "Reverse" | unknown | Spin-out "WHIRRR!" | unknown | unknown |
+| 20 (32) | No kart roll | Outward sliding | Draft boost | Shrooming | AB Spinning | Dripping water | Defrosting |
+| 10 (16) | Bonk | unknown | Dash Zoon boost (autoboost) | CPU controlled (After losing GP race) | "BOING!" speed (can slide) | Smoking | Frost (blue tint after ice breaks) |
+| 08 (8) | Freeze kart in air (activates 32) | Un-flattening | Small feather jump active | Spin out (banana) | Off Ground | unknown | Stuck (out of bounds) |
+| 04 (4) | Spin-out bonk (activates 8) | Flattened |unknown | Tumble rotation (momentum) | Zipper boost | unknown | Low opacity (Lakitu fade-out) |
+| 02 (2) | Ghost activation smoke | Directional tumble (i.e. green shell)| Slightly off ground | Star power	Jumped (pressed "R") | unknown | Lakitu holding |
+| 01 (1) | Big jump landing smoke | Vertical tumble (i.e. fake item box)| Wall tumble | MT boost active | Braking | Over water/lava/space | Water (out of bounds)|
