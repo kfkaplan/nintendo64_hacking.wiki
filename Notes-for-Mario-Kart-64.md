@@ -18,10 +18,25 @@ As an example, you can make player 1 hop repeatedly with the following code:
     D018D3FB 0005 //If heartbeat == 05
     80196505 0010 //Set button activator 2 for player 1 to press R to hop
 
-# Querying the random number generator to activate random events
+# Querying the random number generator to trigger random events
 
-Mario Kart 64 has a 2 byte unsigned int random number generator (RNG) that constantly updates every frame in the game.  This can be queried by Gameshark conditional (D) codes to cause the codes to execute memory writes and make things happen every so often in a probabilistic manner.
+Mario Kart 64 has a 2 byte unsigned int random number generator (RNG) that constantly updates every frame in the game.  This can be queried by Gameshark conditional (D) codes to cause the codes to execute memory writes to trigger events probabilisticly.
 
-
-    
 Mario Kart 64's RNG is the same as Super Mario 64's RNG.  This video explains how the RNG works https://www.youtube.com/watch?v=MiuLeTE2MeQ
+
+The RNG memory address:
+
+    802BA290
+
+The 1 byte version RNG activation code triggers a random event about once every 10 seconds:
+
+    D02ABA290 00??
+    8???????? ????
+
+The 2 byte version RNG activation code triggers a random event about 1-2 times per hour:
+
+    D12ABA290 ????
+    8???????? ????
+
+Multiple activators with the same 80 or 81 memory write but pointing to different RNG values with the D0 or D1 conditional will increase the chance of an event occurring.
+    
