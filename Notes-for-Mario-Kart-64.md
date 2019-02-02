@@ -57,6 +57,7 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | CPU 7 | 0FBD5C | 0FCB34 | 0FBD5D | 0FBD5E | 0FBD5F | 0FBD6A | 0FBD6B |
 | CPU 8 | 0FCBBC | 0FD90C | 0FCB35 | 0FCB36 | 0FCB37 | 0FCB42 | 0FCB43 |
 | - | - | - | - | - | - | - |
+| Value | State | - | - | - | - | - |
 | 80 (128) | unknown | Boo active | Large feather jump active | Dazed (e.g. penguin hit) | Spin-out (hit object) | unknown | Frozen |
 | 40 (64) | Spin-out swerve | Struck by lightning | "Reverse" | unknown | Spin-out "WHIRRR!" | unknown | unknown |
 | 20 (32) | No kart roll | Outward sliding | Draft boost | Shrooming | AB Spinning | Dripping water | Defrosting |
