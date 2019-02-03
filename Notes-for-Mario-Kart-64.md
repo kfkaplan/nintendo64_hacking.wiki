@@ -59,7 +59,7 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | - | - | - | - | - | - | - | - |
 | **Value** | **State** | - | - | - | - | - | - |
 | 80 (128) | unknown | Boo active | Large feather jump active | Dazed (e.g. penguin hit) | Spin-out (hit object) | unknown | Frozen |
-| 40 (64) | Spin-out swerve | Struck by lightning | "Reverse" | unknown | Spin-out "WHIRRR!" | unknown | unknown |
+| 40 (64) | Spin-out swerve | Struck by lightning | "Reverse" | Stop and slowly spin out | Spin-out "WHIRRR!" | unknown | unknown |
 | 20 (32) | No kart roll | Outward sliding | Draft boost | Shrooming | AB Spinning | Dripping water | Defrosting |
 | 10 (16) | Bonk | unknown | Dash Zone boost (autoboost) | CPU controlled (After losing GP race) | "BOING!" speed (can slide) | Smoking | Frost (blue tint after ice breaks) |
 | 08 (8) | Freeze kart in air (activates 32) | Un-flattening | Small feather jump active | Spin out (banana) | Off Ground | unknown | Stuck (out of bounds) |
