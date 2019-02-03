@@ -1,3 +1,62 @@
+# Frog Mode (v 1.0)
+
+Frog mode is a Gameshark code that changes the core gameplay of Mario Kart 64 through clever manipulation of button activators and states.  Instead of accelerating with the A button, you must repeatedly push the control stick to make your character hop like a frog, like in the game Frogger.  If you try to accelerate with A, you will spin out.  Cars on Toad's Turnpike will now flatten you instead of making you tumble.  This mode was originally designed for Toad's Turnpike, but can be played on any track.
+
+Known bugs:
+* Pushing control stick in main menu presses R which selects "Data".  Use d-pad instead to navigate menus.
+* Occasionally jumping will not  accelerate you forward after getting hit by a car.  You will need to jump again.  Not sure how to fix.
+
+The jump height modifier should be on for all players:
+
+    8102AA80 3C1B //Jump height modifier start
+    8102AA82 4090  //Height of jump, 4090 seems to work well but you can adjust it
+    8102AAA0 AC9B //Jump height modifier end
+
+For player 1:
+
+    //Make character green like a frog
+    81164B20 FFFF //Green tint for frog color
+    81164B23 FFFF //Black tint for frog color
+
+    //Pushing control stick triggers an R jump to hope like a frog
+    D30F691C 0000 //If c-stick is pushed in any direction 
+    80196505 0010 //Auto-press R to jump, using button activator 2
+
+    //Move forward when you hop
+    D00F6A4F 000A //If jump and off ground states are on
+    800F6A4F 0002 //Disable off ground state but leave jump state on so kart can accelerate
+    D00F6A4F 001A //If jump, off ground, and “BOING!” states are all on
+    800F6A4F 0002 //Turn off other states, but leave jump state on so that kart can accelerate
+    D00F6A4F 002A //If jump, off ground, and “BOING!” states are all on
+    800F6A4F 0002 //Turn off other states, but leave jump state on so that kart can accelerate
+    D00F6A4F 0002 //If jump state is active
+    800F6A4D 0010 //Dash zone boost mid-air to jump and accelerate forward at the same time
+
+    //Get flattened by cars instead of tumbling
+    D00F6A4C 0004 //if state is flattened (to fix bug where always squished)
+    800F699E 0000 //set state activator to not squished 
+    D00F6A4C 0001 //If state is vertical tumble (hit by car)
+    800F699E 0001 //set state activator to squished
+    D00F6A4C 0009 //if state is vertical tumble + unflattening (hit by car + tumbling)
+    800F699E 0001 //set state activator to squished
+    D00F699E 0001 //If state activator is squished
+    800F6A4C 0008 //set state to unflattening (avoids double flattening that happens when set to 0004)
+
+    //Fix bug with hitting top of car not squishing player
+    D10F6A4C 0810 //If unflattening (after car hit mid air) and dash zone boosting (forward on jump)
+    800F6A4F 0000 //set jump state to off
+
+    //If you try to accelerate or use the breaks, kart will spin out
+    //Use the joystick to hop instead
+    D20F6914 0000 //If A, B, Start, Z, or the D-pad pressed 
+    800F699F 0080 //Set spin out (save) state activator, if A or B only tapped you will skit for a bit and stop
+    D00F6914 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
+    800F699F 0000 //Turn off spin out (save) state activator so player can fire weapons without spinning out
+    D00F6914 0020 //If start button is pressed
+    800F699F 0000 //Turn off spin out (save) state activator so player can pause game without spinning out
+
+Players 2-4 to be added soon.
+
 # Chaos Edition (v 1.0)
 
 This mode use the game's random number generator (RNG) to apply state activators to each character so that they will constantly spin, jump, boost, tumble, ect.   Have fun trying to race your friends.  Battle mode will lead to a quick death.  I decided to omit the star and ghost activators because they give you temporary invincibility to the random state effects. I have also omitted the lightning hits because they made it hard to drive anywhere.
