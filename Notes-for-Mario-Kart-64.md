@@ -87,3 +87,17 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | 04 (4) | Boo activator (invisible) | Holding item(s) zoom out | unknown | Green shell hit |
 | 02 (2) | Start boost activator | Large feather jump activator | Shroom | Mole hit |
 | 01 (1) | Shell hit | unknown | Squished | Spinout |
+
+# Spawning Items
+
+It is a gigantic mystery how the game code spawns items when you press z.  Here I will keep my notes about what I have learned
+
+Player 1  3 red shells spawning.
+
+|Section in mem editor | 8 | 9 | A | B | C | D | E | F |
+|---|-|-|-|-|-|-|-|-|
+|80160C88:| 00 | 16 | 80 | 00 | 00 | 01 |  00 | 04 |
+
+To spawn red shells first set 80160C89 = 16 and 80160C8A = 80.  Then set 80160C8F = 00.  This is the counter that counts up to 04 and animates the shell spawning of 3 shells.  You can animate more spawning by setting 80160C8F = 00 repeatedly but you only seem to get three.  Once all shells are spent you can redo this process to spawn three more shells.  80160C8B is simply a 2 byte unsigned int that counts the number of shells you currently have.  It only seems to correspond to the shell spawning animation.  The countdown from three is stored somewhere else in memory.  Either way after you fire off all three shells, you can set this entire block of memory back to spawn three more.  Very strange.  Setting 80160C88 = 01 causes all your shells to despawn.  80160C8A appears to be able to be set to any value AFTER spawning shells (normally it sets itself to 80).  Setting it to 00, however, turns off your ability to fire the shells apparently.  They will continue to circle you but pressing Z does nothing.  80160C8A appears to be a binary flag, when it's ==00 you can't press Z to fire shells.  When it's !=00, you can fire the shells.
+
+I suspect 80160C89 and 80160C8A encode different objects that can spawn.  If I can decode what those are, I might be able to figure out how to create codes that can fire weapons without the need to press Z.
