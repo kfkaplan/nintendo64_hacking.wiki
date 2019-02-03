@@ -100,7 +100,7 @@ Player 1's item values are stored in 3 locations. These handle getting items fro
 
 80164F5D stores the item you actually have.  It would seem to copy its value from 80164F5B where the RNG has dumped the item chosen at random.
 
-80164F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it his 0B, value rolls back to 00 to await the next item.
+80164F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
 
 But what happens when Z is pressed?  I still can't figure it out.
 
