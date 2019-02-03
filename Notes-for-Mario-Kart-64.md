@@ -100,7 +100,30 @@ Player 1's item values are stored in 3 locations. These handle getting items fro
 
 80164F5D stores the item you actually have.  It would seem to copy its value from 80164F5B where the RNG has dumped the item chosen at random.
 
+The item values are as follows (source: http://origami64.net/showthread.php?tid=47): 
+
+| Value | Item |
+| - | - |
+|  00 | Nothing |
+|  01 |  Single Bananna Peel |
+|  02 |  Triple Bananna Peels |
+|  03 |  Single Green Shell |
+|  04 | Triple Green Shell |
+|  05 | Single Red Shell |
+|  06 |  Triple Red Shell |
+|  07 | Blue Shell |
+|  08 | Lightning Bolt |
+|  09 | Evil Item Box |
+|  0A | Star |
+|  0B | Ghost |
+|  0C | Single Mushroom |
+|  0D | Two Mushrooms |
+|  0E | Three Mushrooms |
+|  0F | Super Mushroom |
+
 80164F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
+
+
 
 But what happens when Z is pressed?  I still can't figure it out.
 
