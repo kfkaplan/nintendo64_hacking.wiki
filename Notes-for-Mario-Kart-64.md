@@ -94,11 +94,11 @@ It is a gigantic mystery how the game code spawns items when you press z.  Here 
 
 Player 1's item values are stored in 3 locations. These handle getting items from an item box.
 
-80164F8A is either where the RNG dumps its values or what defines what item is being animated in the item box "roll".
+80165F8A defines what item is being animated in the item box "roll".  Changing the value changes what item you see but not what item you actually have.
 
-80164F5B appears to actually be where the RNG dumps the item value once the item box "roll" has finished.
+80165F5B appears to actually be where the RNG dumps the item value once the item box "roll" has finished.
 
-80164F5D stores the item you actually have.  It would seem to copy its value from 80164F5B where the RNG has dumped the item chosen at random.
+80165F5D stores the item you actually have.  It would seem to copy its value from 80164F5B where the RNG has dumped the item chosen at random.
 
 The item values are as follows (source: http://origami64.net/showthread.php?tid=47): 
 
@@ -121,14 +121,27 @@ The item values are as follows (source: http://origami64.net/showthread.php?tid=
 |  0E | Three Mushrooms |
 |  0F | Super Mushroom |
 
-80164F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
+80165F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
 
 
 
 But what happens when Z is pressed?  I still can't figure it out.
 
+After getting item (lightning in this example but before Z is pressed:
 
-Player 1  3 red shells spawning.  It appears objects are created dynamically for the class that spawns three shells.  My guess is when an item box chooses an item, an object is created for handling the execution of that item.  After that, the pointer to the object is removed and the memory block cleared for another dynamically created item class object to be created.  This makes things very hard to track.....  I need to find the thing that actually spawns the objects themselves.
+    80165F80: 00 00 01 00 00 00 00 00
+    80165F88: 00 00 08 00 01 00 03 00
+    80165F90: 00 28 20 00 00 00 00 00
+
+After Z is pressed:
+
+    80165F80: 00 00 01 00 00 00 00 00
+    80165F88: 00 00 01 00 01 00 00 00
+    80165F90: 00 28 20 00 00 00 00 00
+
+This block of memory controls the roll for an item animation, and does not appear to affect the actual game.  80165F8A sets the item showing up on screen but not what actually spawns when you push Z.
+
+Player 1  3 red shells spawning.  It appears objects are created dynamically for the class that spawns three shells.  My guess is whttps://www.google.com/search?q=80165F8A&client=safari&rls=en&biw=914&bih=673&ei=cgtXXJ3BIsuR0PEPs6aN6AI&start=80&sa=N&ved=0ahUKEwidwrOT85_gAhXLCDQIHTNTAy04RhDw0wMIdghen an item box chooses an item, an object is created for handling the execution of that item.  After that, the pointer to the object is removed and the memory block cleared for another dynamically created item class object to be created.  This makes things very hard to track.....  I need to find the thing that actually spawns the objects themselves.
 
 For one example the following memory block......
 
