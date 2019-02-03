@@ -94,7 +94,7 @@ It is a gigantic mystery how the game code spawns items when you press z.  Here 
 
 
 
-Player 1  3 red shells spawning.  It appears objects are created dynamically for the class that spawns three shells.  My guess is when an item box chooses an item, an object is created for handling the execution of that item.  After that, the pointer to the object is removed and the memory block cleared for another dynamically created item class object to be created.  This makes things very hard to track.....
+Player 1  3 red shells spawning.  It appears objects are created dynamically for the class that spawns three shells.  My guess is when an item box chooses an item, an object is created for handling the execution of that item.  After that, the pointer to the object is removed and the memory block cleared for another dynamically created item class object to be created.  This makes things very hard to track.....  I need to find the thing that actually spawns the objects themselves.
 
 For one example the following memory block......
 
