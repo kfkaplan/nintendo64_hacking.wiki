@@ -18,7 +18,7 @@ For player 1:
     81164B20 FFFF //Green tint for frog color
     81164B23 FFFF //Black tint for frog color
 
-    //Pushing control stick triggers an R jump to hope like a frog
+    //Pushing control stick triggers an R jump to hop like a frog
     D30F691C 0000 //If c-stick is pushed in any direction 
     80196505 0010 //Auto-press R to jump, using button activator 2
 
