@@ -46,6 +46,8 @@ Original source: http://tasvideos.org/GameResources/N64/MarioKart64.html
 
 Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated the memory locations for all Players/CPUS.  States add together.
 
+States:
+
 | Player | Mem. loc. | | | | | | |
 | - | - | - | - | - | - | - | - |
 | Player 1 | 0F69D4 | 0F6A4C | 0F6A4D | 0F6A4E | 0F6A4F | 0F6A5A | 0F6A5B |
@@ -67,6 +69,8 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | 02 (2) | Ghost activation smoke | Directional tumble (i.e. green shell)| Slightly off ground | Star power	Jumped (pressed "R") | unknown | Lakitu holding |
 | 01 (1) | Big jump landing smoke | Vertical tumble (i.e. fake item box)| Wall tumble | MT boost active | Braking | Over water/ lava/ space | Water (out of bounds)|
 
+State activators:
+
 | Player | Mem. loc. | | | |
 | - | - | - | - | - |
 | Player 1 | 0F699C | 0F699D | 0F699E | 0F699F |
@@ -87,6 +91,10 @@ Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated t
 | 04 (4) | Boo activator (invisible) | Holding item(s) zoom out | unknown | Green shell hit |
 | 02 (2) | Start boost activator | Large feather jump activator | Shroom | Mole hit |
 | 01 (1) | Shell hit | unknown | Squished | Spinout |
+
+
+800F6A50 is a signed 1 byte float for player 1 that controls causes the kart to steer, with values similar to those found in the control stick activators.  It might be related to "AB" spinning where you hold the breaks, gas, and turn all the same time and spin around fast.  The other players presumably have the same byte separated by 0DD8 in memory like all the other state and state activators.  I will make a table later.  This will probably be useful for making bots that randomly turn, without the need to use control stick activators.
+
 
 # Spawning Items
 
