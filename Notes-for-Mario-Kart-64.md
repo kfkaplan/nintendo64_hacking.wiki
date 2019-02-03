@@ -113,3 +113,6 @@ If 80160C8A != 00 you can fire your weapon
 If 80160C89 == 16, 3 red shells will spawn
 
 If 80160C89 == 15, 3 green shells will spawn
+
+
+I have also found copies of the object for the class for spawning single shells... more notes about that later.  It appears to be related to the 3 shell spawning class but it's a little different.
