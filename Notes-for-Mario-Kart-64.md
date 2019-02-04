@@ -93,7 +93,18 @@ State activators:
 | 01 (1) | Shell hit | unknown | Squished | Spinout |
 
 
+# Steering:
+
 800F6A50 is a signed 1 byte float for player 1 that controls causes the kart to steer, with values similar to those found in the control stick activators.  It might be related to "AB" spinning where you hold the breaks, gas, and turn all the same time and spin around fast.  The other players presumably have the same byte separated by 0DD8 in memory like all the other state and state activators.  I will make a table later.  This will probably be useful for making bots that randomly turn, without the need to use control stick activators.
+
+# Collision Detection / Surface Driving Over
+
+How can I trigger events when a kart hits a wall?  The goal is to make a bot spin when it his a barrier.  It might be possible.  See links below.
+
+Memory address for surface currently driving over: https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/surface%20hax.txt
+
+Detailed notes on how game handles when you drive over stuff (ie. boost ramps):
+https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/rom%20addrs.txt
 
 
 # Spawning Items
