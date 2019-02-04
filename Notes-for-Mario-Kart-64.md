@@ -160,7 +160,7 @@ After Z is pressed:
 
 This block of memory controls the roll for an item animation, and does not appear to affect the actual game.  80165F8A sets the item showing up on screen but not what actually spawns when you push Z.
 
-Player 1  3 red shells spawning.  It appears objects are created dynamically for the class that spawns three shells.  My guess is whttps://www.google.com/search?q=80165F8A&client=safari&rls=en&biw=914&bih=673&ei=cgtXXJ3BIsuR0PEPs6aN6AI&start=80&sa=N&ved=0ahUKEwidwrOT85_gAhXLCDQIHTNTAy04RhDw0wMIdghen an item box chooses an item, an object is created for handling the execution of that item.  After that, the pointer to the object is removed and the memory block cleared for another dynamically created item class object to be created.  This makes things very hard to track.....  I need to find the thing that actually spawns the objects themselves.
+Player 1  3 red shells spawning.  It appears objects are created dynamically for the class that spawns three shells.  My guess is when an item box chooses an item, an object is created for handling the execution of that item.  After that, the pointer to the object is removed and the memory block cleared for another dynamically created item class object to be created.  This makes things very hard to track.....  I need to find the thing that actually spawns the objects themselves.
 
 For one example the following memory block......
 
