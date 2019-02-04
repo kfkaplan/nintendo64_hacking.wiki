@@ -66,7 +66,7 @@ States:
 | 10 (16) | Bonk | unknown | Dash Zone boost (autoboost) | CPU controlled (After losing GP race) | "BOING!" speed (can slide) | Smoking | Frost (blue tint after ice breaks) |
 | 08 (8) | Freeze kart in air (activates 32) | Un-flattening | Small feather jump active | Spin out (banana) | Off Ground | unknown | Stuck (out of bounds) |
 | 04 (4) | Spin-out bonk (activates 8) | Flattened |unknown | Tumble rotation (momentum) | Zipper boost | unknown | Low opacity (Lakitu fade-out) |
-| 02 (2) | Ghost activation smoke | Directional tumble (i.e. green shell)| Slightly off ground | Star power	Jumped (pressed "R") | unknown | Lakitu holding |
+| 02 (2) | Ghost activation smoke | Directional tumble (i.e. green shell)| Slightly off ground | Star power | 	Jumped (pressed "R") | unknown | Lakitu holding |
 | 01 (1) | Big jump landing smoke | Vertical tumble (i.e. fake item box)| Wall tumble | MT boost active | Braking | Over water/ lava/ space | Water (out of bounds)|
 
 State activators:
@@ -108,6 +108,9 @@ https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/rom%20addrs.
 
 
 # Spawning Items
+
+UPDATE: See notes https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/item%20hax.txt
+Check if the memory address 8007AD84 actually triggers an item to be used.
 
 It is a gigantic mystery how the game code spawns items when you press z.  Here I will keep my notes about what I have learned.
 
