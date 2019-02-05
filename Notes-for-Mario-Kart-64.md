@@ -97,6 +97,26 @@ State activators:
 
 800F6A50 is a signed 1 byte float for player 1 that controls causes the kart to steer, with values similar to those found in the control stick activators.  It might be related to "AB" spinning where you hold the breaks, gas, and turn all the same time and spin around fast.  The other players presumably have the same byte separated by 0DD8 in memory like all the other state and state activators.  I will make a table later.  This will probably be useful for making bots that randomly turn, without the need to use control stick activators.
 
+# Character color modifiers
+
+The color modifiers tint the color of a character.  Likely used in game to make the characters flash various colors like yellow when a star is used, or to add dark or yellow tints like when going through the tunnel in Luigi's Raceway.  Setting these 2 bytes to FFFF achieves a nice tinting effect.  Other values can be set for all sorts of psychedelic colors.  In memory, each color is separated by 10 and each player is separated by 02.  Below is a table showing all the memory locations for each player's color modifier.
+
+| Player | Red (10) | Green (20) | Blue (30) | Black Tint (40) | Blueish Tint (50) | Yellowish Tint (60) |
+|-|-|-|-|-|-|-|
+| Player 1 | 81164B10 | 81164B20 | 81164B30 | 81164B40 | 81164B50 | 81164B60 |
+| Player 2 | 81164B12 | 81164B22 | 81164B32 | 81164B42 | 81164B52 | 81164B62 |
+| Player 3 | 81164B14 | 81164B24 | 81164B34 | 81164B44 | 81164B54 | 81164B64 |
+| Player 4 | 81164B16 | 81164B26 | 81164B36 | 81164B46 | 81164B56 | 81164B66 |
+| CPU 5 | 81164B18 | 81164B28 | 81164B38 | 81164B48 | 81164B58 | 81164B68 |
+| CPU 6 | 81164B1A | 81164B2A | 81164B3A | 81164B4A | 81164B5A | 81164B6A |
+| CPU 7 | 81164B1C | 81164B2C | 81164B3C | 81164B4C | 81164B5C | 81164B6C |
+| CPU 8 | 81164B1E | 81164B2E | 81164B3E | 81164B4E | 81164B5E | 81164B6E |
+
+
+
+
+
+
 # Collision Detection / Surface Driving Over
 
 How can I trigger events when a kart hits a wall?  The goal is to make a bot spin when it his a barrier.  It might be possible.  See links below.
