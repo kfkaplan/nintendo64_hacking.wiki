@@ -16,7 +16,7 @@ For player 1:
 
     //Make character green like a frog
     81164B20 FFFF //Green tint for frog color
-    81164B23 FFFF //Black tint for frog color
+    81164B40 FFFF //Black tint for frog color
 
     //Pushing control stick triggers an R jump to hop like a frog
     D30F691C 0000 //If c-stick is pushed in any direction 
