@@ -1,4 +1,25 @@
+# Table of contents
+
+* [Frog Mode](#frog)
+
+* [Chaos Edition](#chaos)
+
+* [VS Mode CPU Bots](#vsbots)
+
+* [Fixes and Enhancements](#enhancements)
+  * [Disable anti-aliasing](#disableaa)
+  * [Widescreen](#widescreen)
+  * [Can Choose Same Characters in Multiplayer](#samechars)
+  * [Music in 3 and 4 Player Mode](#multiplayermusic)
+  * [Music Bug Fix](#musicfix)
+  
+
+
+<a name="frog"/>
+
 # Frog Mode (v 1.0)
+
+
 
 Frog mode is a Gameshark code that changes the core gameplay of Mario Kart 64 through clever manipulation of button activators and states.  Instead of accelerating with the A button, you must repeatedly push the control stick to make your character hop like a frog, like in the game Frogger.  If you try to accelerate with A, you will spin out.  Cars on Toad's Turnpike will now flatten you instead of making you tumble.  This mode was originally designed for Toad's Turnpike, but can be played on any track.
 
@@ -56,6 +77,8 @@ For player 1:
     800F699F 0000 //Turn off spin out (save) state activator so player can pause game without spinning out
 
 Players 2-4 to be added soon.
+
+<a name="chaos"/>
 
 # Chaos Edition (v 1.0)
 
@@ -210,6 +233,8 @@ This is the culmination of my research into the game's RNG and state activators.
     D02BA290 0078 //IF RNG == 78
     800FCA87 0002 //Mole hit
 
+<a name="vsbots"/>
+
 # Add CPU controlled bots to VS. Mode
 
 Turn human players in VS. mode into a CPU controlled bots without the need for controllers in the console.  This make use of the experimental "DO" AI type (norrmally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen so you don't need a controller in the console to turn on a bot.  These bots use the "heartbeat" clock (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#the-heartbeat-of-mario-kart-64) to repeatedly press 'Z' to fire off any weapons they might pick up.  Finally the CPU can fire shells!  I recommend you make separate Gameshark codes for each player so you can choose which which players are bots and which are humans. 
@@ -244,9 +269,14 @@ Turn human players in VS. mode into a CPU controlled bots without the need for c
     D018D3FB 0005 //If "heartbeat" clock == 05
     8019651C 0020 //Set button activator 1 to Z
 
+<a name="enhancements"/>
+
+
 # Fixes and Enhancements
 
 These are codes others have created that I have compiled here that enhance the game experience and help make the game feel more "complete."  I usually keep them on whenever playing Mario Kart 64 on my Nintendo 64.  I have done my best to track down the original sources for these codes, mostly on old web boards, and include links to sources when I can find them.
+
+<a name="disableaa"/>
 
 ## Disable anti-aliasing
 
@@ -258,6 +288,8 @@ Get rid of that nasty anti-aliasing blur and see the jagged edges of the pixels 
     810EB40E 3216
 
 Source: https://assemblergames.com/threads/is-it-possible-to-disable-anti-aliasing-in-n64-games-via-gameshark-cheats.59916/page-2#post-860473
+
+<a name="widescreen"/>
 
 ## 16:9 Anamorphic Widescreen 
 
@@ -274,7 +306,10 @@ Widescreen makes playing on modern TVs look much better.  This code works for al
 
 Source: http://forum.pj64-emu.com/showthread.php?p=63340
 
+<a name="samechars"/>
+
 ## Players can choose the same characters
+
 
 Allows more than one player to select the same character in multiplayer.
 
@@ -287,6 +322,8 @@ Allows more than one player to select the same character in multiplayer.
 
 Source: https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763&p=46046&hilit=810B3924+2400#p46046
 
+<a name="multiplayermusic"/>
+
 ## Enable music in 3 and 4 player modes
 
 Turns on the music in 3 and 4 player modes, just like in 1 or 2 player.  Nintendo supposedly disabled this feature thinking that it adds lag to the game, but I never noticed a difference.  At least now you get a choice.   You can always toggle the music on and off by pressing L just like in 1 & 2 player modes.
@@ -298,6 +335,7 @@ Turns on the music in 3 and 4 player modes, just like in 1 or 2 player.  Nintend
 
 Source: http://origami64.net/showthread.php?tid=553
 
+<a name="musicfix"/>
 
 ## Results screen music loop bug fix
 
