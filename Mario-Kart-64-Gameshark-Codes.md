@@ -237,40 +237,65 @@ This is the culmination of my research into the game's RNG and state activators.
 
 # Add CPU controlled bots to VS. Mode
 
-Turn human players in VS. mode into a CPU controlled bots without the need for controllers in the console.  This make use of the experimental "DO" AI type (norrmally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen so you don't need a controller in the console to turn on a bot.  These bots use the "heartbeat" clock (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#the-heartbeat-of-mario-kart-64) to repeatedly press 'Z' to fire off any weapons they might pick up.  Finally the CPU can fire shells!  I recommend you make separate Gameshark codes for each player so you can choose which which players are bots and which are humans. 
+Turn human players in VS. mode into a CPU controlled bots that don't cheat and properly uses items!  Finally a more realistic AI that feels almost like you are playing humans!  This make use of the experimental "DO" AI type (normally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen.  These bots use the random number generator (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events) to press 'Z' and random times to fire off any weapons they might pick up.  Finally the CPU can fire shells and other weapons properly!  I recommend you make separate Gameshark codes for each player so you can choose which which players are bots and which are humans. 
 
- Note: This really only works in VS mode.  In Battle mode, the CPU will just sit there.
+A few caviats:
 
+-Currently, you will need to plug in controllers into the ports on the console for the bots to use items properly.  I will try to look into ways around this.
+
+-This really only works in VS mode.  In Battle mode, the CPU will just sit there.  While it somewhat works in GP mode, the mode glitches out and the no CPU using items code means the CPUs never use items.  You could try turning off the no CPU uses items code for GP mode.
+
+    
+    //CPU never uses auto items it normally gets, ensures CPU only uses items it gets from item boxes, turn on no matter which players you make bots
+    8101ACF0 1000
+    
+    
     //Player 1 controlled by CPU
     8018EDE4 0001 //select Mario, change value to select different character
     8018EDE8 0001 //auto select character (no controller required)
     800F6990 00D0  //CPU controlled using D0 AI
-    D018D3FB 0005 //If "heartbeat" clock == 05
+    D02BA290 0011 //If RNG == 11
+    80196504 0020 //Set button activator 1 to Z
+    D02BA290 0012 //If RNG == 12
+    80196504 0020 //Set button activator 1 to Z
+    D02BA290 0013 //If RNG == 13
     80196504 0020 //Set button activator 1 to Z
 
     //Player 2 controlled by CPU
     8018EDE5 0002 //select Luigi, change value to select different character
     8018EDE9 0001 //auto select character (no controller required)
     800F7768 00D0  //CPU controlled using D0 AI
-    D018D3FB 0005 //If "heartbeat" clock == 05
+    D02BA290 0021 //If RNG == 21
+    8019650C 0020 //Set button activator 1 to Z
+    D02BA290 0022 //If RNG == 22
+    8019650C 0020 //Set button activator 1 to Z
+    D02BA290 0023 //If RNG == 23
     8019650C 0020 //Set button activator 1 to Z
 
     //Player 3 controlled by CPU
     8018EDE6 0003 //select Yoshi, change value to select different character
     8018EDEA 0001 //auto select character (no controller required)
     800F8540 00D0  //CPU controlled using D0 AI
-    D018D3FB 0005 //If "heartbeat" clock == 05
+    D02BA290 0031 //If RNG == 31
+    80196514 0020 //Set button activator 1 to Z
+    D02BA290 0032 //If RNG == 32
+    80196514 0020 //Set button activator 1 to Z
+    D02BA290 0033 //If RNG == 33
     80196514 0020 //Set button activator 1 to Z
 
     //Player 4 controlled by CPU
     8018EDE7 0004 //select Toad, change value to select different character
     8018EDEB 0001 //auto select character (no controller required)
     800F9318 00D0  //CPU controlled using D0 AI
-    D018D3FB 0005 //If "heartbeat" clock == 05
+    D02BA290 0041 //If RNG == 41
+    8019651C 0020 //Set button activator 1 to Z
+    D02BA290 0042 //If RNG == 42
+    8019651C 0020 //Set button activator 1 to Z
+    D02BA290 0043 //If RNG == 43
     8019651C 0020 //Set button activator 1 to Z
 
-<a name="enhancements"/>
 
+<a name="enhancements"/>
 
 # Fixes and Enhancements
 
