@@ -76,7 +76,50 @@ For player 1:
     D00F6914 0020 //If start button is pressed
     800F699F 0000 //Turn off spin out (save) state activator so player can pause game without spinning out
 
-Players 2-4 to be added soon.
+For player 2:
+
+    //Make character green like a frog
+    81164B22 FFFF //Green tint for frog color
+    81164B42 FFFF //Black tint for frog color
+
+    //Pushing control stick triggers an R jump to hop like a frog
+    D30F692C 0000 //If c-stick is pushed in any direction 
+    8019650D 0010 //Auto-press R to jump, using button activator 2
+
+    //Move forward when you hop
+    D00F7827 000A //If jump and off ground states are on
+    800F7827 0002 //Disable off ground state but leave jump state on so kart can accelerate
+    D00F7827 001A //If jump, off ground, and “BOING!” states are all on
+    800F7827 0002 //Turn off other states, but leave jump state on so that kart can accelerate
+    D00F7827 002A //If jump, off ground, and “BOING!” states are all on
+    800F7827 0002 //Turn off other states, but leave jump state on so that kart can accelerate
+    D00F7827 0002 //If jump state is active
+    800F7825 0010 //Dash zone boost mid-air to jump and accelerate forward at the same time
+
+    //Get flattened by cars instead of tumbling
+    D00F7824 0004 //if state is flattened (to fix bug where always squished)
+    800F7776 0000 //set state activator to not squished 
+    D00F7824 0001 //If state is vertical tumble (hit by car)
+    800F7776 0001 //set state activator to squished
+    D00F7824 0009 //if state is vertical tumble + unflattening (hit by car + tumbling)
+    800F7776 0001 //set state activator to squished
+    D00F7776 0001 //If state activator is squished
+    800F7824 0008 //set state to unflattening (avoids double flattening that happens when set to 0004)
+
+    //Fix bug with hitting top of car not squishing player
+    D10F7824 0810 //If unflattening (after car hit mid air) and dash zone boosting (forward on jump)
+    800F7827 0000 //set jump state to off
+
+    //If you try to accelerate or use the breaks, kart will spin out
+    //Use the joystick to hop instead
+    D00F6924 0000 //If A, B, Start, Z, or the D-pad pressed 
+    800F7777 0080 //Set spin out (save) state activator, if A or B only tapped you will skit for a bit and stop
+    D00F6924 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
+    800F7777 0000 //Turn off spin out (save) state activator so player can fire weapons without spinning out
+    D00F6924 0020 //If start button is pressed
+    800F7777 0000 //Turn off spin out (save) state activator so player can pause game without spinning out
+
+Players 3-4 to be added soon.
 
 <a name="chaos"/>
 
@@ -237,7 +280,7 @@ This is the culmination of my research into the game's RNG and state activators.
 
 # Add CPU controlled bots to VS. Mode
 
-Turn human players in VS. mode into a CPU controlled bots that don't cheat and properly uses items!  Finally a more realistic AI that feels almost like you are playing humans!  This make use of the experimental "DO" AI type (normally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen.  These bots use the random number generator (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events) to press 'Z' and random times to fire off any weapons they might pick up.  Finally the CPU can fire shells and other weapons properly!  I recommend you make separate Gameshark codes for each player so you can choose which which players are bots and which are humans. 
+Turn human players in VS. mode into a CPU controlled bots that don't cheat and properly uses items!  Finally a more realistic AI that feels almost like you are playing humans!  This make use of the experimental "DO" AI type (normally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen.  These bots use the random number generator (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events) to press 'Z' and random times to fire off any weapons they might pick up.  Finally the CPU can fire shells and other weapons properly!  I recommend you make separate Gameshark codes for each player so you can choose which players are bots and which are humans. 
 
 A few caviats:
 
@@ -363,6 +406,8 @@ Source: http://origami64.net/showthread.php?tid=553
 <a name="musicfix"/>
 
 ## Results screen music loop bug fix
+
+UPDATE/NOTE: I have tested this code and it does not seem to work.  If anyone has any idea how to get it to work properly, please let me know.
 
 I saw this code the other day and realized nobody ever really noticed it.  The results screen music apparently loops so you never hear the last half the song due to a bug unless you wait ~50 minutes.  You can hear it in this youtube video: https://youtu.be/Iqqsewbj5Qw
 
