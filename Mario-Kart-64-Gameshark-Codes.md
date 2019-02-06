@@ -210,6 +210,40 @@ This is the culmination of my research into the game's RNG and state activators.
     D02BA290 0078 //IF RNG == 78
     800FCA87 0002 //Mole hit
 
+# Add CPU controlled bots to VS. Mode
+
+Turn human players in VS. mode into a CPU controlled bots without the need for controllers in the console.  This make use of the experimental "DO" AI type (norrmally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen so you don't need a controller in the console to turn on a bot.  These bots use the "heartbeat" clock (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#the-heartbeat-of-mario-kart-64) to repeatedly press 'Z' to fire off any weapons they might pick up.  Finally the CPU can fire shells!  I recommend you make separate Gameshark codes for each player so you can choose which which players are bots and which are humans. 
+
+ Note: This really only works in VS mode.  In Battle mode, the CPU will just sit there.
+
+    //Player 1 controlled by CPU
+    8018EDE4 0001 //select Mario, change value to select different character
+    8018EDE8 0001 //auto select character (no controller required)
+    800F6990 00D0  //CPU controlled using D0 AI
+    D018D3FB 0005 //If "heartbeat" clock == 05
+    80196504 0020 //Set button activator 1 to Z
+
+    //Player 2 controlled by CPU
+    8018EDE5 0002 //select Luigi, change value to select different character
+    8018EDE9 0001 //auto select character (no controller required)
+    800F7768 00D0  //CPU controlled using D0 AI
+    D018D3FB 0005 //If "heartbeat" clock == 05
+    8019650C 0020 //Set button activator 1 to Z
+
+    //Player 3 controlled by CPU
+    8018EDE6 0003 //select Yoshi, change value to select different character
+    8018EDEA 0001 //auto select character (no controller required)
+    800F8540 00D0  //CPU controlled using D0 AI
+    D018D3FB 0005 //If "heartbeat" clock == 05
+    80196514 0020 //Set button activator 1 to Z
+
+    //Player 4 controlled by CPU
+    8018EDE7 0004 //select Toad, change value to select different character
+    8018EDEB 0001 //auto select character (no controller required)
+    800F9318 00D0  //CPU controlled using D0 AI
+    D018D3FB 0005 //If "heartbeat" clock == 05
+    8019651C 0020 //Set button activator 1 to Z
+
 # Fixes and Enhancements
 
 These are codes others have created that I have compiled here that enhance the game experience and help make the game feel more "complete."  I usually keep them on whenever playing Mario Kart 64 on my Nintendo 64.  I have done my best to track down the original sources for these codes, mostly on old web boards, and include links to sources when I can find them.
