@@ -291,8 +291,7 @@ A few caviats:
     
     //CPU never uses auto items it normally gets, ensures CPU only uses items it gets from item boxes, turn on no matter which players you make bots
     8101ACF0 1000
-    
-    
+
     //Player 1 controlled by CPU
     8018EDE4 0001 //select Mario, change value to select different character
     8018EDE8 0001 //auto select character (no controller required)
@@ -325,6 +324,7 @@ A few caviats:
     80196514 0020 //Set button activator 1 to Z
     D02BA290 0033 //If RNG == 33
     80196514 0020 //Set button activator 1 to Z
+
 
     //Player 4 controlled by CPU
     8018EDE7 0004 //select Toad, change value to select different character
