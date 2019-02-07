@@ -201,9 +201,9 @@ For player 4:
     //Use the joystick to hop instead
     D20F6944 0000 //If A, B, Start, Z, or the D-pad pressed 
     800F9327 0080 //Set spin out (save) state activator, if A or B only tapped you will skit for a bit and stop
-    D00F6934 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
+    D00F6944 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
     800F9327 0000 //Turn off spin out (save) state activator so player can fire weapons without spinning out
-    D00F6934 0020 //If start button is pressed
+    D00F6944 0020 //If start button is pressed
     800F9327 0000 //Turn off spin out (save) state activator so player can pause game without spinning out
 
 <a name="chaos"/>
