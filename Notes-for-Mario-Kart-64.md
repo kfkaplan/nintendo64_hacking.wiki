@@ -119,7 +119,15 @@ The color modifiers tint the color of a character.  Likely used in game to make 
 
 # Collision Detection / Surface Driving Over
 
-How can I trigger events when a kart hits a wall?  The goal is to make a bot spin when it his a barrier.  It might be possible.  See links below.
+How can I trigger events when a kart hits a wall?  The goal is to make a bot spin when it his a barrier.  It might be possible.  
+
+    Cruise Control Mushroom	800F6A6C 3250
+
+Source code #10 on: http://viper.shadowflareindustries.com/antigsc/index.php?codes&dev=gs&system=n64&game=mariokart64/mariokart645#note5
+
+By giving a CPU bot an automatic shroom state activator in battle mode, they will stay in a boosted state until they hit a wall.  This simultaneously makes them always move forward and gives a hook to detecting a wall collision.  When the shroom state is over, another activator can tell the kart to turn for a short period of time and then boost again.  This way the kart will turn and boost every time it hits a wall and never get stuck for long.
+
+See links below.
 
 Memory address for surface currently driving over: https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/surface%20hax.txt
 
