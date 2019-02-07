@@ -119,6 +119,50 @@ For player 2:
     D00F6924 0020 //If start button is pressed
     800F7777 0000 //Turn off spin out (save) state activator so player can pause game without spinning out
 
+For player 3:
+
+    //Make character green like a frog
+    81164B24 FFFF //Green tint for frog color
+    81164B44 FFFF //Black tint for frog color
+
+    //Pushing control stick triggers an R jump to hop like a frog
+    D30F693C 0000 //If c-stick is pushed in any direction 
+    80196515 0010 //Auto-press R to jump, using button activator 2
+
+    //Move forward when you hop
+    D00F7827 000A //If jump and off ground states are on
+    800F7827 0002 //Disable off ground state but leave jump state on so kart can accelerate
+    D00F7827 001A //If jump, off ground, and “BOING!” states are all on
+    800F7827 0002 //Turn off other states, but leave jump state on so that kart can accelerate
+    D00F7827 002A //If jump, off ground, and “BOING!” states are all on
+    800F7827 0002 //Turn off other states, but leave jump state on so that kart can accelerate
+    D00F7827 0002 //If jump state is active
+    800F7825 0010 //Dash zone boost mid-air to jump and accelerate forward at the same time
+
+    //Get flattened by cars instead of tumbling
+    D00F85FC 0004 //if state is flattened (to fix bug where always squished)
+    800F854E 0000 //set state activator to not squished 
+    D00F85FC 0001 //If state is vertical tumble (hit by car)
+    800F854E 0001 //set state activator to squished
+    D00F85FC 0009 //if state is vertical tumble + unflattening (hit by car + tumbling)
+    800F854E 0001 //set state activator to squished
+    D00F854E 0001 //If state activator is squished
+    800F85FC 0008 //set state to unflattening (avoids double flattening that happens when set to 0004)
+
+    //Fix bug with hitting top of car not squishing player
+    D10F85FC 0810 //If unflattening (after car hit mid air) and dash zone boosting (forward on jump)
+    800F85FF 0000 //set jump state to off
+
+    //If you try to accelerate or use the breaks, kart will spin out
+    //Use the joystick to hop instead
+    D00F6934 0000 //If A, B, Start, Z, or the D-pad pressed 
+    800F854F 0080 //Set spin out (save) state activator, if A or B only tapped you will skit for a bit and stop
+    D00F6934 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
+    800F854F 0000 //Turn off spin out (save) state activator so player can fire weapons without spinning out
+    D00F6934 0020 //If start button is pressed
+    800F854F 0000 //Turn off spin out (save) state activator so player can pause game without spinning out
+
+
 Players 3-4 to be added soon.
 
 <a name="chaos"/>
