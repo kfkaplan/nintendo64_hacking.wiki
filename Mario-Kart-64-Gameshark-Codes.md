@@ -112,7 +112,7 @@ For player 2:
 
     //If you try to accelerate or use the breaks, kart will spin out
     //Use the joystick to hop instead
-    D00F6924 0000 //If A, B, Start, Z, or the D-pad pressed 
+    D20F6924 0000 //If A, B, Start, Z, or the D-pad pressed 
     800F7777 0080 //Set spin out (save) state activator, if A or B only tapped you will skit for a bit and stop
     D00F6924 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
     800F7777 0000 //Turn off spin out (save) state activator so player can fire weapons without spinning out
@@ -155,7 +155,7 @@ For player 3:
 
     //If you try to accelerate or use the breaks, kart will spin out
     //Use the joystick to hop instead
-    D00F6934 0000 //If A, B, Start, Z, or the D-pad pressed 
+    D20F6934 0000 //If A, B, Start, Z, or the D-pad pressed 
     800F854F 0080 //Set spin out (save) state activator, if A or B only tapped you will skit for a bit and stop
     D00F6934 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
     800F854F 0000 //Turn off spin out (save) state activator so player can fire weapons without spinning out
@@ -199,7 +199,7 @@ For player 4:
 
     //If you try to accelerate or use the breaks, kart will spin out
     //Use the joystick to hop instead
-    D00F6944 0000 //If A, B, Start, Z, or the D-pad pressed 
+    D20F6944 0000 //If A, B, Start, Z, or the D-pad pressed 
     800F9327 0080 //Set spin out (save) state activator, if A or B only tapped you will skit for a bit and stop
     D00F6934 0010 //If Z pressed (fire weapon) [or c-down, I think the game remaps it to Z]
     800F9327 0000 //Turn off spin out (save) state activator so player can fire weapons without spinning out
