@@ -185,12 +185,12 @@ For player 4:
 
     //Get flattened by cars instead of tumbling
     D00F93D4 0004 //if state is flattened (to fix bug where always squished)
-    800F9326 0000 //set state activator to not squished 
+    800F93D6 0000 //set state activator to not squished 
     D00F93D4 0001 //If state is vertical tumble (hit by car)
-    800F9326 0001 //set state activator to squished
+    800F93D6 0001 //set state activator to squished
     D00F93D4 0009 //if state is vertical tumble + unflattening (hit by car + tumbling)
-    800F9326 0001 //set state activator to squished
-    D00F9326 0001 //If state activator is squished
+    800F93D6 0001 //set state activator to squished
+    D00F93D6 0001 //If state activator is squished
     800F93D4 0008 //set state to unflattening (avoids double flattening that happens when set to 0004)
 
     //Fix bug with hitting top of car not squishing player
