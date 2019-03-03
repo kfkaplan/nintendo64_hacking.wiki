@@ -1,6 +1,9 @@
-# The “heartbeat” of Mario Kart 64
 
-The byte 8018D3FB is a counter that counts from 00, 01, 02, 03, 04, 05 and then loops back around to 00 a few times a second.  In other words, the byte constantly counts from zero to five, then resets, so I call it the “heartbeat”.  You have six possible values constantly repeating regularly.  It appears to be related to the timer 8018D3FF nearby in the RAM, but I can’t figure out exactly the game is using it for.  It might be used for the timing and display of short animations like wheel smoke.
+# In game timers and the “heartbeat” of Mario Kart 64
+
+An 8 bit clock through 0-255 every few seconds is stored at 8018D3FF.  A 32 bit clock appears to be stored at 800DC598.  Either clock can be queried with conditional codes for making something happen every so often.
+
+A unique timer is the byte 8018D3FB is a counter that counts from 00, 01, 02, 03, 04, 05 and then loops back around to 00 a few times a second.  In other words, the byte constantly counts from zero to five, then resets, so I call it the “heartbeat”.  You have six possible values constantly repeating regularly.  It appears to be related to the timer 8018D3FF nearby in the RAM, but I can’t figure out exactly the game is using it for.  It might be used for the timing and display of short animations like wheel smoke.
 
 This is very useful because you can execute repeated events that turn on/off using a Gameshark conditional code (here I have chosen 05 but 00 -> 04 also should work).  A few times a second, 1/6 of the time the conditional will be true and the RAM write code (80 or 81) will be on, and 5/6 of the time the conditional will be false:
 
@@ -39,7 +42,7 @@ The 2 byte version RNG activation code triggers a random event about 1-2 times p
     8???????? ????
 
 Multiple activators with the same 80 or 81 memory write but pointing to different RNG values with the D0 or D1 conditional will increase the chance of an event occurring.
-    
+
 # States and State Activators
 
 Original source: http://tasvideos.org/GameResources/N64/MarioKart64.html
