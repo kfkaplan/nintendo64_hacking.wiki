@@ -363,13 +363,15 @@ This is the culmination of my research into the game's RNG and state activators.
 
 <a name="vsbots"/>
 
-# Add CPU controlled bots to VS. Mode
+# Add CPU controlled bots to VS. Mode (v1.1)
+
+Updates:
+* v1.1 - Now the bots will use items without the need for a controller to be plugged into the console.
 
 Turn human players in VS. mode into a CPU controlled bots that don't cheat and properly uses items!  Finally a more realistic AI that feels almost like you are playing humans!  This make use of the experimental "DO" AI type (normally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen.  These bots use the random number generator (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events) to press 'Z' and random times to fire off any weapons they might pick up.  Finally the CPU can fire shells and other weapons properly!  I recommend you make separate Gameshark codes for each player so you can choose which players are bots and which are humans. 
 
 A few caviats:
 
--Currently, you will need to plug in controllers into the ports on the console for the bots to use items properly.  I will try to look into ways around this.
 
 -This really only works in VS mode.  In Battle mode, the CPU will just sit there.  While it somewhat works in GP mode, the mode glitches out and the no CPU using items code means the CPUs never use items.  You could try turning off the no CPU uses items code for GP mode.
 
@@ -378,6 +380,10 @@ A few caviats:
     8101ACF0 1000
 
     //Player 1 controlled by CPU
+    81196500 FF01 //Trick N64 into thinking controller is plugged in
+    81196502 0401
+    81196504 0000 //Ensure button and control stick activators default to 0000
+    81196506 0000
     8018EDE4 0001 //select Mario, change value to select different character
     8018EDE8 0001 //auto select character (no controller required)
     800F6990 00D0  //CPU controlled using D0 AI
@@ -389,6 +395,10 @@ A few caviats:
     80196504 0020 //Set button activator 1 to Z
 
     //Player 2 controlled by CPU
+    81196508 FF01 //Trick N64 into thinking controller is plugged in
+    8119650A 0401
+    8119650C 0000 //Ensure button and control stick activators default to 0000
+    8119650E 0000
     8018EDE5 0002 //select Luigi, change value to select different character
     8018EDE9 0001 //auto select character (no controller required)
     800F7768 00D0  //CPU controlled using D0 AI
@@ -400,6 +410,10 @@ A few caviats:
     8019650C 0020 //Set button activator 1 to Z
 
     //Player 3 controlled by CPU
+    81196510 FF01 //Trick N64 into thinking controller is plugged in
+    81196512 0401
+    81196514 0000 //Ensure button and control stick activators default to 0000
+    81196516 0000
     8018EDE6 0003 //select Yoshi, change value to select different character
     8018EDEA 0001 //auto select character (no controller required)
     800F8540 00D0  //CPU controlled using D0 AI
@@ -412,6 +426,10 @@ A few caviats:
 
 
     //Player 4 controlled by CPU
+    81196518 FF01 //Trick N64 into thinking controller is plugged in
+    8119651A 0401
+    8119651C 0000 //Ensure button and control stick activators default to 0000
+    8119651E 0000
     8018EDE7 0004 //select Toad, change value to select different character
     8018EDEB 0001 //auto select character (no controller required)
     800F9318 00D0  //CPU controlled using D0 AI
