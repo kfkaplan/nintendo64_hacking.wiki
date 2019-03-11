@@ -6,6 +6,8 @@
 
 * [VS Mode CPU Bots](#vsbots)
 
+* [Random Mushroom Boosts](#randshrooms)
+
 * [Fixes and Enhancements](#enhancements)
   * [Disable anti-aliasing](#disableaa)
   * [Widescreen](#widescreen)
@@ -439,6 +441,48 @@ A few caviats:
     8019651C 0020 //Set button activator 1 to Z
     D02BA290 0043 //If RNG == 43
     8019651C 0020 //Set button activator 1 to Z
+
+<a name="randshrooms"/>
+
+# Random Mushroom Boosts (v 1.0)
+
+The following code will apply random mushroom boosts to the players and/or CPUs.  It is similar to the Chaos Edition code.  Use for a crazy fun race.
+
+    Mario Kart 64 (U)
+    Random Mushroom Boosts
+
+    Player 1
+    D02BA290 0001
+    800F699E 0002
+    
+    Player/CPU 2
+    D02BA290 0002
+    800F7776 0002
+    
+    Player/CPU 3
+    D02BA290 0003
+    800F854E 0002
+    
+    Player/CPU 4
+    D02BA290 0004
+    800F9326 0002
+    
+    CPU 5
+    D02BA290 0005
+    800FA0FE 0002
+    
+    CPU 6
+    D02BA290 0006
+    800FAED6 0002
+
+    CPU 7
+    D02BA290 0007
+    800FBCAE 0002
+
+    CPU 8
+    D02BA290 0008
+    800FCA86 0002
+
 
 
 <a name="enhancements"/>
