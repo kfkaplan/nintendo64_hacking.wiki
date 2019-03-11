@@ -8,6 +8,8 @@
 
 * [Random Mushroom Boosts](#randshrooms)
 
+* [Always Mushroom Boosting](#alwaysshrooms)
+
 * [Fixes and Enhancements](#enhancements)
   * [Disable anti-aliasing](#disableaa)
   * [Widescreen](#widescreen)
@@ -484,6 +486,46 @@ The following code will apply random mushroom boosts to the players and/or CPUs.
     800FCA86 0002
 
 
+<a name="alwaysshrooms"/>
+
+# Always Mushroom Boosting (v 1.0)
+
+The following code will make it so you, other players, and CPUs will always be mushroom boosting.  
+
+    Mario Kart 64 (U)
+    Always Mushroom Boosting
+    
+    Player 1
+    D00F6A4E 0000
+    800F699E 0002
+    
+    Player/CPU 2
+    D00F7826 0000
+    800F7776 0002
+    
+    Player/CPU 3
+    D00F85FE 0000
+    800F854E 0002
+
+    Player/CPU 4
+    D00F93D6 0000
+    800F9326 0002
+
+    CPU 5
+    D00FA1AE 0000
+    800FA0FE 0002
+    
+    CPU 6
+    D00FAF86 0000
+    800FAED6 0002
+    
+    CPU 7
+    D00FBD5E 0000
+    800FBCAE 0002
+    
+    CPU 8
+    D00FCB36 0000
+    800FCA86 0002
 
 <a name="enhancements"/>
 
