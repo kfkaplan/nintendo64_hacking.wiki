@@ -6,6 +6,8 @@
 
 * [VS Mode CPU Bots](#vsbots)
 
+* [Replace Green & Red Shells With Blue Shells](#shellswap)
+
 * [Random Mushroom Boosts](#randshrooms)
 
 * [Always Mushroom Boosting](#alwaysshrooms)
@@ -443,6 +445,80 @@ A few caviats:
     8019651C 0020 //Set button activator 1 to Z
     D02BA290 0043 //If RNG == 43
     8019651C 0020 //Set button activator 1 to Z
+
+
+<a name="shellswap"/>
+
+# Replace Green & Red Shells With Blue Shells (v1.0)
+
+Replace all shells (including triples) with blue shell.  Made by taking Code Master’s weapon modifier codes and using conditionals to check and replace green and red single and triple shells (03-06) with a single blue shell (07).
+
+    1P & 2P modes P1
+    D0165F5D 0003
+    80165F5D 0007
+    D0165F5D 0004
+    80165F5D 0007
+    D0165F5D 0005
+    80165F5D 0007
+    D0165F5D 0006
+    80165F5D 0007
+    D0165F5D 0007
+    80165F8A 0007
+    1P & 2P modes P2
+    D016603D 0003
+    8016603D 0007
+    D016603D 0004
+    8016603D 0007
+    D016603D 0005
+    8016603D 0007
+    D016603D 0006
+    8016603D 0007
+    D016603D 0007
+    8016606A 0007
+    3P & 4P Modes P1
+    D016611D 0003
+    8016611D 0007
+    D016611D 0004
+    8016611D 0007
+    D016611D 0005
+    8016611D 0007
+    D016611D 0006
+    8016611D 0007
+    D016611D 0007
+    8016614A 0007
+    3P & 4P Modes P2
+    D01661FD 0003
+    801661FD 0007
+    D01661FD 0004
+    801661FD 0007
+    D01661FD 0005
+    801661FD 0007
+    D01661FD 0006
+    801661FD 0007
+    D01661FD 0007
+    8016622A 0007
+    3P & 4P Modes P3
+    D01662DD 0003
+    801662DD 0007
+    D01662DD 0004
+    801662DD 0007
+    D01662DD 0005
+    801662DD 0007
+    D01662DD 0006
+    801662DD 0007
+    D01662DD 0007
+    8016630A 0007
+    3P & 4P Modes P4
+    D01663BD 0003
+    801663BD 0007
+    D01663BD 0004
+    801663BD 0007
+    D01663BD 0005
+    801663BD 0007
+    D01663BD 0006
+    801663BD 0007
+    D01663BD 0007
+    801663EA 0007
 
 <a name="randshrooms"/>
 
