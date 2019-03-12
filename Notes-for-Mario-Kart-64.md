@@ -145,13 +145,36 @@ Check if the memory address 8007AD84 actually triggers an item to be used.
 
 It is a gigantic mystery how the game code spawns items when you press z.  Here I will keep my notes about what I have learned.
 
-Player 1's item values are stored in 3 locations. These handle getting items from an item box.
 
-80165F8A defines what item is being animated in the item box "roll".  Changing the value changes what item you see but not what item you actually have.
+Weapon modifiers (Source: Code Master)
+   
+1P & 2P modes
 
-80165F5B appears to actually be where the RNG dumps the item value once the item box "roll" has finished.
+    Weapon Modifier P1
+    80165F5D 00??
+    80165F8A 00??
+    
+    Weapon Modifier P2
+    8016603D 00??
+    8016606A 00??
 
-80165F5D stores the item you actually have.  It would seem to copy its value from 80164F5B where the RNG has dumped the item chosen at random.
+3P & 4P Modes
+
+    Weapon Modifier P1
+    8016611D 00??
+    8016614A 00??
+    
+    Weapon Modifier P2
+    801661FD 00??
+    8016622A 00??
+    
+    Weapon Modifier P3
+    801662DD 00??
+    8016630A 00??
+    
+    Weapon Modifier P4
+    801663BD 00??
+    801663EA 00??
 
 The item values are as follows (source: http://origami64.net/showthread.php?tid=47): 
 
@@ -174,9 +197,15 @@ The item values are as follows (source: http://origami64.net/showthread.php?tid=
 |  0E | Three Mushrooms |
 |  0F | Super Mushroom |
 
+Player 1's item values are stored in 3 locations. These handle getting items from an item box.
+
+80165F5B appears to actually be where the RNG dumps the item value once the item box "roll" has finished.
+
+80165F8A defines what item is being animated in the item box "roll".  Changing the value changes what item you see but not what item you actually have.  This is part of the "Weapon Modifier" codes.
+
+80165F5D stores the item you actually have.  It would seem to copy its value from 80164F5B where the RNG has dumped the item chosen at random.  This is part of the "Weapon Modifier" codes.
+
 80165F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
-
-
 
 But what happens when Z is pressed?  I still can't figure it out.
 
