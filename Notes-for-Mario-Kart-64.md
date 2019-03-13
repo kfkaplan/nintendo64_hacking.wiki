@@ -205,7 +205,24 @@ Player 1's item values are stored in 3 locations. These handle getting items fro
 
 80165F5D stores the item you actually have.  It would seem to copy its value from 80164F5B where the RNG has dumped the item chosen at random.  This is part of the "Weapon Modifier" codes.
 
-80165F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
+80165F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box, as if you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
+
+More detailed notes on 80165F5F
+80165F5F 00??
+?? = 01 same effect as hitting item box
+?? = 02 like 01 but no beginning “slot machine” sound plays, appears to be the 2nd step in the animation of item acquisition
+?? = 03 looks like the final “ding ding ding” step of the item acquisition process, although it is not displayed, you still get an item
+?? = 04 same effect as 03?  Probalby just the next step with 03 being a small step in the process
+?? = 05 same effect as 03?  Probalby just the next step with 03 being a small step in the process
+?? = 06 same effect as 03?  Probalby just the next step with 03 being a small step in the process
+?? = 07 same effect as 03?  Probalby just the next step with 03 being a small step in the process, looks like the flashing is related to this progression
+or is bitwise math happening?
+?? = 08 no effect if manually set it seems, item should be in box and ready to use
+?? = 09 item box scrolls up and out of sight, item still in inventory
+?? = 0A not sure on this one??? no effect?
+?? = 0B item used, item box scrolls back up and out of sight
+?? = 00 looks like it zeros out after that
+?? = 08 after item is used, the “final” step?
 
 But what happens when Z is pressed?  I still can't figure it out.
 
