@@ -1,5 +1,7 @@
 # Table of contents
 
+* [Randomly Scaled Tracks](#randoscale)
+
 * [Frog Mode](#frog)
 
 * [Chaos Edition](#chaos)
@@ -19,7 +21,56 @@
   * [Music in 3 and 4 Player Mode](#multiplayermusic)
   * [Music Bug Fix](#musicfix)
   
+<a name="randoscale"/>
 
+# Randomly Scaled Tracks (v1.0)
+
+When you load a track, randomly set the vertical scale on the track track to +/- 5.0 times the regular height.  This code queries the game's random number generator to randomly set the scale value from a list of possible values.
+
+This code was inspired by Snooplax's "Mario Kart 64 Scaled to Random Numbers" video: https://youtu.be/-G2l3y2WzBo
+
+Explanation of the scaling function: https://tcrf.net/Mario_Kart_64#Track_Scaling_Function)
+
+Explanation on querying the random number generator from my notes: https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64
+
+    D02BA290 0001
+    810DC608 C0A0 
+    D02BA290 0002
+    810DC608 C080
+    D02BA290 0003
+    810DC608 C060
+    D02BA290 0004
+    810DC608 C040
+    D02BA290 0005
+    810DC608 C020
+    D02BA290 0006
+    810DC608 C000
+    D02BA290 0007
+    810DC608 BFC0
+    D02BA290 0008
+    810DC608 BF80
+    D02BA290 0009
+    810DC608 BF00
+    D02BA290 0010
+    810DC608 0000
+    D02BA290 0011
+    810DC608 3F00
+    D02BA290 0012
+    810DC608 3F80
+    D02BA290 0013
+    810DC608 3FC0
+    D02BA290 0014
+    810DC608 4000
+    D02BA290 0015
+    810DC608 4020
+    D02BA290 0016
+    810DC608 4040
+    D02BA290 0017
+    810DC608 4060
+    D02BA290 0018
+    810DC608 4080
+    D02BA290 0019
+    810DC608 40A0
 
 <a name="frog"/>
 
