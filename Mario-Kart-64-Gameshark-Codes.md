@@ -80,6 +80,8 @@ Explanation on querying the random number generator from my notes: https://githu
 
 Frog mode is a Gameshark code that changes the core gameplay of Mario Kart 64 through clever manipulation of button activators and states.  Instead of accelerating with the A button, you must repeatedly push the control stick to make your character hop like a frog, like in the game Frogger.  If you try to accelerate with A, you will spin out.  Cars on Toad's Turnpike will now flatten you instead of making you tumble.  This mode was originally designed for Toad's Turnpike, but can be played on any track.
 
+Watch the video: https://youtu.be/kgbEC-4-qpg
+
 Known bugs:
 * Pushing control stick in main menu presses R which selects "Data".  Use d-pad instead to navigate menus.
 * Occasionally jumping will not  accelerate you forward after getting hit by a car.  You will need to jump again.  Not sure how to fix.
