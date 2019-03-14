@@ -29,7 +29,7 @@ When you load a track, randomly set the vertical scale on the track track to +/-
 
 This code was inspired by Snooplax's video "Mario Kart 64 Scaled to Random Numbers": https://youtu.be/-G2l3y2WzBo
 
-Explanation of the scaling function: https://tcrf.net/Mario_Kart_64#Track_Scaling_Function)
+Explanation of the scaling function: https://tcrf.net/Mario_Kart_64#Track_Scaling_Function
 
 Explanation on querying the random number generator from my notes: https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64
 
