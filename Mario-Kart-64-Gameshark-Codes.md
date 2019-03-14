@@ -25,7 +25,7 @@
 
 # Randomly Scaled Tracks (v1.0)
 
-When you load a track, randomly set the vertical scale on the track track to +/- 5.0 times the regular height.  This code queries the game's random number generator to randomly set the scale value from a list of possible values a few times a second.  Whenever you select load track, the scale value will be random.
+When you load a track, randomly set the vertical scale on the track track to +/- 5.0 times the regular height.  This code queries the game's random number generator to randomly set the scale value from a list of possible values a few times a second.  Whenever you load a track, the scale value will be random.  Sometimes a track will load with a random scale value that makes it unplayable and you will have to reset.  If anyone knows a way to fix this, let me know.
 
 This code was inspired by Snooplax's video "Mario Kart 64 Scaled to Random Numbers": https://youtu.be/-G2l3y2WzBo
 
