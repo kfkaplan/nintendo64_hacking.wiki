@@ -27,7 +27,7 @@
 
 When you load a track, randomly set the vertical scale on the track track to +/- 5.0 times the regular height.  This code queries the game's random number generator to randomly set the scale value from a list of possible values.
 
-This code was inspired by Snooplax's "Mario Kart 64 Scaled to Random Numbers" video: https://youtu.be/-G2l3y2WzBo
+This code was inspired by Snooplax's video "Mario Kart 64 Scaled to Random Numbers": https://youtu.be/-G2l3y2WzBo
 
 Explanation of the scaling function: https://tcrf.net/Mario_Kart_64#Track_Scaling_Function)
 
