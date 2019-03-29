@@ -45,9 +45,9 @@ Multiple activators with the same 80 or 81 memory write but pointing to differen
 
 # States and State Activators
 
-Original source: http://tasvideos.org/GameResources/N64/MarioKart64.html
-
 Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated the memory locations for all Players/CPUS.  States add together.
+
+Original source: http://tasvideos.org/GameResources/N64/MarioKart64.html
 
 States:
 
@@ -95,6 +95,32 @@ State activators:
 | 02 (2) | Start boost activator | Large feather jump activator | Shroom | Mole hit |
 | 01 (1) | Shell hit | unknown | Squished | Spinout |
 
+AI/Player States
+
+Source: http://origami64.net/showthread.php?tid=740&pid=7252#pid7252
+
+Setting to D0 turns on AI and human status for an AI that does not cheat and can be used as a bot in VS mode.  Turning off bit 128 "kills" a character.  Bit 1 appears to set if a player is a bomb (only loads in 3 & 4 player battle mode, otherwise player just turns invisible).
+
+| Player | Mem. loc. |
+| - | - | 
+| Player 1 | 0F6990 |
+| Player 2 | 0F7768 |
+| Player 3 | 0F8540 |
+| Player 4 | 0F9318 |
+| CPU 5 | 0FA0F0 |
+| CPU 6 | 0FAEC8 |
+| CPU 7 | 0FBCA0 |
+| CPU 8 | 0FCA78 |
+| - | - |
+| **Value** | **State** |
+| 80 (128) | Character exist, if 0 character doesn't exist |
+| 40 (64) | Character is human controlled |
+| 20 (32) | Character can't move, race has not started and waiting on Lakitu 
+| 10 (16) | Character is CPU controlled |
+| 08 (8) | Demo / finish line camera movement  |
+| 04 (4) | Unknown |
+| 02 (2) | Race startup sequence drive to the starting line |
+| 01 (1) | Character is invisible / a bomb |
 
 # Steering:
 
