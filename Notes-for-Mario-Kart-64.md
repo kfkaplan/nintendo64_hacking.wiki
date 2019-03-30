@@ -166,7 +166,7 @@ Messed up laps
 81009564 AC48
 ```
 
-It is possible to reverse how laps are counted when crossing the finish line can be used to create a "backwards race."  This was attempted in this video: https://www.youtube.com/watch?v=fZfZkFYkEBQ&t=4s
+It is possible to invert how laps are counted when crossing the finish line to create a "backwards race."  This was attempted in this video: https://www.youtube.com/watch?v=fZfZkFYkEBQ&t=4s
 
 Each player's current lap is stored as a 32 bit integer.  Each player starts on lap 0, so the integer is FFFF FFFF.  After immediately crosses the finish line to start lap 1, the integer increments up to 0000 0000.  Lap 2 increments to 0000 0001.  Lap 3 increments to 0000 0002.  When the player has finished their final lap, the integer increments to 0000 0004 and the race ends for that player.  In general we can ignore the first 16 bits so that the laps progress is as follows on the second 16 bits: FFFF, 0000, 0001, 0002, and 0003.
 
