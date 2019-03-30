@@ -144,7 +144,6 @@ The color modifiers tint the color of a character.  Likely used in game to make 
 
 # Laps
 
-
 The default starting lap number and how laps are incremented when crossing the finish line can be set with the following codes. Setting the starting lap modifier to negative numbers allows more laps per race.
 
 Source: HyperHacker's old website https://web.archive.org/web/20090423093334/http://hyperhacker.kicks-ass.org:55555/index.php?p=Codes/Mario_Kart_64 
@@ -196,7 +195,7 @@ These bytes are stored in the following memory addresses for each player:
 Starting a race with negative laps will not show up on the on screen "Lap ?/3" lap counter until the final three laps.  It seems that this lap counter is a series of premade textures and trying to set it above 3 results in loading a glitchy texture in place of the lap number.  The lap counter modifier for player 1 is as follows:
 
 ```
-On screen lap counter modifier
+On screen lap counter modifier for Player 1
 
 8018CAE2 00??
 
@@ -205,11 +204,11 @@ On screen lap counter modifier
 ?? = 02 Lap 3
 ?? = 03 and above, nonsense texture in place of number
 ?? = 80 start win sequence and freeze?
-?? = 90 and above start win sequence and not freeze, Lakitu flying around waving flag
+?? = 90 and above, start win sequence and not freeze, Lakitu flying around waving flag
 ```
 
-HyperHacker made their own lap counter which can handle more than 3 laps.  See:
-https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213
+HyperHacker made a lap counter which can handle more than 3 laps.  
+See: https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213
 
 # Collision Detection / Surface Driving Over
 
