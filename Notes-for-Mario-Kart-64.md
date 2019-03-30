@@ -142,9 +142,74 @@ The color modifiers tint the color of a character.  Likely used in game to make 
 | CPU 8 | 81164B1E | 81164B2E | 81164B3E | 81164B4E | 81164B5E | 81164B6E |
 
 
+# Laps
 
 
+The default starting lap number and how laps are incremented when crossing the finish line can be set with the following codes. Setting the starting lap modifier to negative numbers allows more laps per race.
 
+Source: HyperHacker's old website https://web.archive.org/web/20090423093334/http://hyperhacker.kicks-ass.org:55555/index.php?p=Codes/Mario_Kart_64 
+
+```
+Starting lap modifier (default FFFF)
+8100F94A ????
+You can reduce this value to have more laps per race by starting on a negative lap number.
+
+Number of laps counted when crossing finish line
+81009562 ????
+
+Number of laps counted when crossing finish line backward
+810096AA ????
+
+Endless race
+81009564 2400
+
+Messed up laps
+81009564 AC48
+```
+
+Each player's current lap is stored as a 32 bit integer.  Each player starts on lap 0, so the integer is FFFF FFFF.  After immediately crosses the finish line to start lap 1, the integer increments up to 0000 0000.  Lap 2 increments to 0000 0001.  Lap 3 increments to 0000 0002.  When the player has finished their final lap, the integer increments to 0000 0004 and the race ends for that player.  In general we can ignore the first 16 bits so that the laps progress is as follows on the second 16 bits: FFFF, 0000, 0001, 0002, and 0003.
+
+| Lap | First 16 bits | Second 16 bits |
+| - | - | - |
+| -3 | FFFF | FFFC |
+| -2 | FFFF | FFFD |
+| -1 | FFFF | FFFE |
+| 0 (default start) | FFFF | FFFF |
+| 1 | 0000 | 0000 | 
+| 2 | 0000 | 0001 |
+| 3 | 0000 | 0002 |
+| 4 (finish race) | 0000 | 0003 |
+
+These bytes are stored in the following memory addresses for each player:
+
+| Player / CPU | First 16 bits | Second 16 bits |
+| - | - | - |
+| Player 1 | 81164390 | 81164392 |
+| Player/CPU 2 | 81164394 | 81164396 |
+| Player/CPU 3 | 81164398 | 8116439A |
+| Player/CPU 4 | 8116439C | 8116439E |
+| CPU 5 | 811643A0 | 811643A2 
+| CPU 6 | 811643A4 | 811643A6 |
+| CPU 7 | 811643A8 | 811643AA |
+| CPU 8 | 811643AC | 811643AE |
+
+Starting a race with negative laps will not show up on the on screen "Lap ?/3" lap counter until the final three laps.  It seems that this lap counter is a series of premade textures and trying to set it above 3 results in loading a glitchy texture in place of the lap number.  The lap counter modifier for player 1 is as follows:
+
+```
+On screen lap counter modifier
+
+8018CAE2 00??
+
+?? = 00 Lap 1
+?? = 01 Lap 2
+?? = 02 Lap 3
+?? = 03 and above, nonsense texture in place of number
+?? = 80 start win sequence and freeze?
+?? = 90 and above start win sequence and not freeze, Lakitu flying around waving flag
+```
+
+HyperHacker made their own lap counter which can handle more than 3 laps.  See:
+https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213
 
 # Collision Detection / Surface Driving Over
 
