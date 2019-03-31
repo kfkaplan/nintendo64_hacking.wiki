@@ -433,6 +433,7 @@ Turn human players in VS. mode into a CPU controlled bots that don't cheat and p
 A few caveats:
 
 -CPUs will only fire items from item boxes on an actual console.  I have not been able to get this to work on emulators.  Leave out the CPUs never use auto items when on an emulator.  If you can figure out a way to get this to work on an emulator, please let me know!
+
 -This really only works in VS mode.  In Battle mode, the CPU will just sit there.  While it somewhat works in GP mode, the mode glitches out and the no CPU using items code means the CPUs never use items.  You could try turning off the no CPU uses items code for GP mode.
 
     
