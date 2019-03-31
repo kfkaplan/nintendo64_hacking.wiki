@@ -425,13 +425,14 @@ This is the culmination of my research into the game's RNG and state activators.
 # Add CPU controlled bots to VS. Mode (v1.1)
 
 Updates:
+* v1.2 - Added conditionals for setting the AI to D0.  This makes these codes more compatible with other Gameshark codes.
 * v1.1 - Now the bots will use items without the need for a controller to be plugged into the console.
 
-Turn human players in VS. mode into a CPU controlled bots that don't cheat and properly uses items!  Finally a more realistic AI that feels almost like you are playing humans!  This make use of the experimental "DO" AI type (normally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen.  These bots use the random number generator (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events) to press 'Z' and random times to fire off any weapons they might pick up.  Finally the CPU can fire shells and other weapons properly!  I recommend you make separate Gameshark codes for each player so you can choose which players are bots and which are humans. 
+Turn human players in VS. mode into a CPU controlled bots that don't cheat and properly uses items!  Finally a more realistic AI that feels almost like you are playing humans!  This make use of the "DO" AI type (normally the AI in GP mode is set to "90").  I have added in auto selecting the character on the character selection screen.  These bots use the random number generator (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events) to press 'Z' and random times to fire off any weapons they might pick up.  Finally the CPU can fire shells and other weapons properly!  I recommend you make separate Gameshark codes for each player so you can choose which players are bots and which are humans. 
 
-A few caviats:
+A few caveats:
 
-
+-CPUs will only fire items from item boxes on an actual console.  I have not been able to get this to work on emulators.  Leave out the CPUs never use auto items when on an emulator.  If you can figure out a way to get this to work on an emulator, please let me know!
 -This really only works in VS mode.  In Battle mode, the CPU will just sit there.  While it somewhat works in GP mode, the mode glitches out and the no CPU using items code means the CPUs never use items.  You could try turning off the no CPU uses items code for GP mode.
 
     
@@ -445,7 +446,8 @@ A few caviats:
     81196506 0000
     8018EDE4 0001 //select Mario, change value to select different character
     8018EDE8 0001 //auto select character (no controller required)
-    800F6990 00D0  //CPU controlled using D0 AI
+    D00F6990 00C0 //CPU controlled using D0 AI
+    800F6990 00D0
     D02BA290 0011 //If RNG == 11
     80196504 0020 //Set button activator 1 to Z
     D02BA290 0012 //If RNG == 12
@@ -460,7 +462,8 @@ A few caviats:
     8119650E 0000
     8018EDE5 0002 //select Luigi, change value to select different character
     8018EDE9 0001 //auto select character (no controller required)
-    800F7768 00D0  //CPU controlled using D0 AI
+    D00F7768 00C0 //CPU controlled using D0 AI
+    800F7768 00D0  
     D02BA290 0021 //If RNG == 21
     8019650C 0020 //Set button activator 1 to Z
     D02BA290 0022 //If RNG == 22
@@ -475,7 +478,8 @@ A few caviats:
     81196516 0000
     8018EDE6 0003 //select Yoshi, change value to select different character
     8018EDEA 0001 //auto select character (no controller required)
-    800F8540 00D0  //CPU controlled using D0 AI
+    D00F8540 00C0  //CPU controlled using D0 AI
+    800F8540 00D0
     D02BA290 0031 //If RNG == 31
     80196514 0020 //Set button activator 1 to Z
     D02BA290 0032 //If RNG == 32
@@ -491,7 +495,8 @@ A few caviats:
     8119651E 0000
     8018EDE7 0004 //select Toad, change value to select different character
     8018EDEB 0001 //auto select character (no controller required)
-    800F9318 00D0  //CPU controlled using D0 AI
+    800F9318 00C0 //CPU controlled using D0 AI
+    800F9318 00D0  
     D02BA290 0041 //If RNG == 41
     8019651C 0020 //Set button activator 1 to Z
     D02BA290 0042 //If RNG == 42
