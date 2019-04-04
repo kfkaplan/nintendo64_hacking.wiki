@@ -179,7 +179,8 @@ Each player's current lap is stored as a 32 bit integer.  Each player starts on 
 | 1 | 0000 | 0000 | 
 | 2 | 0000 | 0001 |
 | 3 | 0000 | 0002 |
-| 4 (finish race) | 0000 | 0003 |
+| 4 and above (finish race and win) | 0000 | 0003 |
+| Finish race and lose (can use higher values) | 0000 | 1000 | 
 
 These bytes are stored in the following memory addresses for each player:
 
