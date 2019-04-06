@@ -210,8 +210,28 @@ On screen lap counter modifier for Player 1
 ?? = 90 and above, start win sequence and not freeze, Lakitu flying around waving flag
 ```
 
+
 HyperHacker made an alternate lap counter which can handle more than 3 laps.  
-See: https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213
+See: https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213yer h
+
+# Distance around track
+
+Each player has a 32 byte signed float that tracks their progress around the track and is used to determine placement (1st through 8th) and show progress around the track in the HUD.  While eight floats exist, as far as I can tell, it only tracks human players.  The CPU locations might be stored elsewhere.  The floats are stored in the following memory locations:
+
+| Player | 1st 16 Bytes | 2nd 16 Bytes |
+|-|-|-|
+| Player 1 | 80163288 | 8016328A |
+| Player/CPU 2 | 8016328C | 8016328E |
+| Player/CPU 3 | 80163290 | 80163292 |
+| Player/CPU 4 | 80163294 | 80163296 |
+| CPU 5 | 80163298 | 8016329A |
+| CPU 6 | 8016329C | 8016329E |
+| CPU 7 | 801632A0 | 801632A2 |
+| CPU 8 | 801632A4 | 801632A6 |
+
+Original source: https://github.com/RenaKunisaki/mariokart64/issues/3
+
+Checking the Gameshark memory editor revealed the rest of the players' memory locations.
 
 # Collision Detection / Surface Driving Over
 
