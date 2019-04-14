@@ -59,8 +59,8 @@ States:
 | Player 4 | 0F935C | 0F93D4 | 0F93D5 | 0F93D6 | 0F93D7 | 0F93E2 | 0F93E3 |
 | CPU 5 | 0FA134 | 0FA1AC | 0FA1AD | 0FA1AE | 0FA1AF | 0FA1BA | 0FA1BB |
 | CPU 6 | 0FAF0C | 0FAF84 | 0FAF85 | 0FAF86 | 0FAF87 | 0FAF92 | 0FAF93 |
-| CPU 7 | 0FBCE4 | 0FCB34 | 0FBD5D | 0FBD5E | 0FBD5F | 0FBD6A | 0FBD6B |
-| CPU 8 | 0FCABC | 0FD90C | 0FCB35 | 0FCB36 | 0FCB37 | 0FCB42 | 0FCB43 |
+| CPU 7 | 0FBCE4 | 0FBD5C | 0FBD5D | 0FBD5E | 0FBD5F | 0FBD6A | 0FBD6B |
+| CPU 8 | 0FCABC | 0FCB34 | 0FCB35 | 0FCB36 | 0FCB37 | 0FCB42 | 0FCB43 |
 | - | - | - | - | - | - | - | - |
 | **Value** | **State** | - | - | - | - | - | - |
 | 80 (128) | unknown | Boo active | Large feather jump active | Dazed (e.g. penguin hit) | Spin-out (hit object) | unknown | Frozen |
