@@ -152,3 +152,13 @@ Typical byte order in memory for activators.  Sets of activators for each player
 | FF | 01 | 04 | 01 | P3 Button 1 | P3 Button 2 | P3 C-stick 1 (x-axis) | P3 C-stick 2 (y-axis) | | +16 |
 | FF | 01 | 04 | 01 | P4 Button 1 | P4 Button 2 | P4 C-stick 1 (x-axis) | P4 C-stick 2 (y-axis) | | +24 |
 | FE | 00 | 00 | 00 | - | - | - | - | | - |
+
+# ASM (assembly) commands
+
+## 2400 - NOP (No Operation) code 
+
+2400 is a NOP (No Operation) OpCode.  It prevents code from running.  For example
+`81XXXXXX 2400`
+will disable whatever code is running in memory address XXXXXX.  This is useful for turning off various features in a game.
+
+Source: https://macrox.gshi.org/The%20Hacking%20Text.htm#n64_asm
