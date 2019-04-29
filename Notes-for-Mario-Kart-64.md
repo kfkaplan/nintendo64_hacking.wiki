@@ -235,8 +235,17 @@ Checking the Gameshark memory editor revealed the rest of the players' memory lo
 
 # VS mode score
 
-The VS mode score shows how many times a player gets 1st, 2nd or 3rd place in VS mode.  The scores are stored as an 8 bit integer in the following memory locations:
+The VS mode score shows how many times a player gets 1st, 2nd or 3rd place in VS mode.  The scores are stored as 8 bit integers.
 
+3 Player VS mode score memory locations:
+
+| Player  | 1st place | 2nd place | 3rd place |
+| - | - | - | - |
+| P1 | 8000031E | 8000031F | 80000320 |
+| P2 | 80000321 | 80000322 | 80000323 |
+| P3 | 80000324 | 80000325 | 80000326 |
+
+4 Player VS mode score memory locations:
 
 | Player  | 1st place | 2nd place | 3rd place |
 | - | - | - | - |
