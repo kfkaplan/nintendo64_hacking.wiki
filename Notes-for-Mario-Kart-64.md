@@ -212,7 +212,7 @@ On screen lap counter modifier for Player 1
 
 
 HyperHacker made an alternate lap counter which can handle more than 3 laps.  
-See: https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213yer h
+See: https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213yer
 
 # Distance around track
 
@@ -232,6 +232,19 @@ Each player has a 32 byte signed float that tracks their progress around the tra
 Original source: https://github.com/RenaKunisaki/mariokart64/issues/3
 
 Checking the Gameshark memory editor revealed the rest of the players' memory locations.
+
+# VS mode score
+
+The VS mode score shows how many times a player gets 1st, 2nd or 3rd place in VS mode.  The scores are stored as an 8 bit integer in the following memory locations:
+
+
+| Player  | 1st place | 2nd place | 3rd place |
+| - | - | - | - |
+| P1 | 80000327 | 80000328 | 80000329 |
+| P2 | 8000032A | 8000032B | 8000032C |
+| P3 | 8000032D | 8000032E | 8000032F |
+| P4 | 80000330 | 80000331 | 80000332 |
+
 
 # Collision Detection / Surface Driving Over
 
