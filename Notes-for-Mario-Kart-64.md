@@ -168,7 +168,7 @@ Messed up laps
 
 It is possible to invert how laps are counted when crossing the finish line to create a "backwards race."  This was attempted in this video: https://www.youtube.com/watch?v=fZfZkFYkEBQ&t=4s
 
-Each player's current lap is stored as a 32 bit integer.  Each player starts on lap 0, so the integer is FFFF FFFF.  After immediately crosses the finish line to start lap 1, the integer increments up to 0000 0000.  Lap 2 increments to 0000 0001.  Lap 3 increments to 0000 0002.  When the player has finished their final lap, the integer increments to 0000 0004 and the race ends for that player.  In general we can ignore the first 16 bits so that the laps progress is as follows on the second 16 bits: FFFF, 0000, 0001, 0002, and 0003.
+Each player's current lap is stored as a 32 bit integer.  Each player starts on lap 0, so the integer is FFFF FFFF.  After immediately crosses the finish line to start lap 1, the integer increments up to 0000 0000.  Lap 2 increments to 0000 0001.  Lap 3 increments to 0000 0002.  When the player has finished their final lap, the integer increments to 0000 0003 and the race ends for that player.  In general we can ignore the first 16 bits so that the laps progress is as follows on the second 16 bits: FFFF, 0000, 0001, 0002, and 0003.
 
 | Lap | First 16 bits | Second 16 bits |
 | - | - | - |
@@ -180,7 +180,6 @@ Each player's current lap is stored as a 32 bit integer.  Each player starts on 
 | 2 | 0000 | 0001 |
 | 3 | 0000 | 0002 |
 | 4 and above (finish race and win) | 0000 | 0003 |
-| Finish race and lose (can use higher values) | 0000 | 1000 | 
 
 These bytes are stored in the following memory addresses for each player:
 
@@ -211,12 +210,12 @@ On screen lap counter modifier for Player 1
 ```
 
 
-HyperHacker made an alternate lap counter which can handle more than 3 laps.  
+HyperHacker made an alternate lap counter which can handle more than 3 laps (Note: does not work in mpuen64+).  
 See: https://www.kodewerx.org/forum/viewtopic.php?f=18&t=2763#p38213yer
 
 # Distance around track
 
-Each player has a 32 byte signed float that tracks their progress around the track and is used to determine placement (1st through 8th) and show progress around the track in the HUD.  While eight floats exist, as far as I can tell, it only tracks human players.  The CPU locations might be stored elsewhere.  The floats are stored in the following memory locations:
+Each player has a 32 byte signed float that tracks their progress around the track.  While eight floats exist, as far as I can tell, it only tracks human players.  The CPU locations might be stored elsewhere.  The floats are stored in the following memory locations:
 
 | Player | 1st 16 Bytes | 2nd 16 Bytes |
 |-|-|-|
@@ -292,7 +291,7 @@ The battle mode scores count how many times a player has won a battle.  Like the
 
 # Collision Detection / Surface Driving Over
 
-How can I trigger events when a kart hits a wall?  The goal is to make a bot spin when it his a barrier.  It might be possible.  
+How can I trigger events when a kart hits a wall?  The goal is to make a bot spin when it his a barrier
 
     Cruise Control Mushroom	800F6A6C 3250
 
@@ -310,8 +309,6 @@ https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/rom%20addrs.
 
 # Spawning Items
 
-UPDATE: See notes https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/item%20hax.txt
-Check if the memory address 8007AD84 actually triggers an item to be used.
 
 It is a gigantic mystery how the game code spawns items when you press z.  Here I will keep my notes about what I have learned.
 
@@ -377,7 +374,7 @@ Player 1's item values are stored in 3 locations. These handle getting items fro
 
 80165F5F controls the item box sequence.  00 means the item box is not being used.  01 starts the "get an item" sequence when you hit an item box, as if you hit an item box.  01-08 is the sequence of steps of the item box rolling for an item.  This sequence stops at 08. 09-0B is the sequence of steps that occur when an item is used, finishing with the item box scrolling up and out of sight.  Once it hits 0B, the value rolls back to 00 to await the next item.
 
-More detailed notes on 80165F5F
+More detailed notes at 80165F5F
 
 | 80165F5F 00?? | Description | 
 |-|-|
@@ -395,7 +392,7 @@ More detailed notes on 80165F5F
 |?? = 00| looks like it zeros out after that |
 |?? = 08| after item is used, the “final” step? |
 
-But what happens when Z is pressed?  I still can't figure it out.
+But what happens when Z is pressed?  I still can't figure it out.  Below are some notes on my attempt to make sense of how spawning an item adds to the giant object array.
 
 After getting item (lightning in this example but before Z is pressed:
 
@@ -433,3 +430,6 @@ If 80160C89 == 15, 3 green shells will spawn
 
 
 I have also found copies of the object for the class for spawning single shells... more notes about that later.  It appears to be related to the 3 shell spawning class but it's a little different.
+
+Some notes on item spawning:
+https://github.com/RenaKunisaki/mariokart64/blob/master/old%20notes/item%20hax.txt
