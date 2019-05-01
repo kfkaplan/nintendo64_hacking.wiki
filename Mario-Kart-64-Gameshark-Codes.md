@@ -1,5 +1,7 @@
 # Table of contents
 
+* [Random points awarded in GP mode](#randopoints)
+
 * [Randomly Scaled Tracks](#randoscale)
 
 * [Frog Mode](#frog)
@@ -21,6 +23,46 @@
   * [Music in 3 and 4 Player Mode](#multiplayermusic)
   * [Music Bug Fix](#musicfix)
   
+
+<a name="randopoints"/>
+
+# Random points awarded in GP mode
+
+This code queries the game's random number generator (see https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events) to randomly updates the number of points awarded for 1st, 2nd, 3rd and 4th place in GP mode using the "Points awarded for place" codes created by SubDrag.  1st through 4th place are randomly awarded 1, 3, 6, or 9 points.  Different placements can be awarded the same number of points (ie. 1st and 4th could both randomly win 9 points).
+
+    D02BA290 0001
+    800F0B18 0001
+    D02BA290 0002
+    800F0B18 0003
+    D02BA290 0003
+    800F0B18 0006
+    D02BA290 0004
+    800F0B18 0009
+    D02BA290 0005
+    800F0B19 0001
+    D02BA290 0006
+    800F0B19 0003
+    D02BA290 0007
+    800F0B19 0006
+    D02BA290 0008
+    800F0B19 0009
+    D02BA290 0009
+    800F0B1A 0001
+    D02BA290 000A
+    800F0B1A 0003
+    D02BA290 000B
+    800F0B1A 0006
+    D02BA290 000C
+    800F0B1A 0009
+    D02BA290 000D
+    800F0B1B 0001
+    D02BA290 000E
+    800F0B1B 0003
+    D02BA290 000F
+    800F0B1B 0006
+    D02BA290 0010
+    800F0B1B 0009
+
 <a name="randoscale"/>
 
 # Randomly Scaled Tracks (v1.0)
