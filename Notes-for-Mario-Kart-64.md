@@ -5,6 +5,46 @@
 
 Hex calculator: https://www.calculator.net/hex-calculator.html
 
+# Cup courses
+
+The following memory locations store what four courses make up each cup.  They are 16 bits.  Modify them to make your own cups!
+
+Source: Cup order notes by Rena (HyperHacker?) found in the Mario Kart 64 Hacking Data document.  Ask me if you want to see it.
+
+| Course | Mushroom Cup | Flower Cup | Star Cup | Special Cup |
+| - | - | - | - | - |
+| 1 | 810F2BB4 | 810F2BBC | 810F2BC4 | 810F2BCC | 
+| 2 | 810F2BB6 | 810F2BBE | 810F2BC6 | 810F2BCE |
+| 3 | 810F2BB8 | 810F2BC0 | 810F2BC8 | 810F2BD0 |
+| 4 | 810F2BBA | 810F2BC2 | 810F2BCA | 810F2BD2 |
+
+Set the memory locations above to the following values to create your own cups:
+
+Source: http://origami64.net/showthread.php?tid=47
+
+| Course | Value | 
+| - | - |
+| Mario Raceway | 0000 |
+| Choco Mountain | 0001 |
+| Bowser's Castle | 0002 |
+| Banshee Boardwalk | 0003 |
+| Yoshi Valley | 0004 |
+| Frappe Snowland | 0005 |
+| Koopa Troopa Beach | 0006 |
+| Royal Raceway | 0007 |
+| Luigi Raceway | 0008 |
+| Moo Moo Farm | 0009 |
+| Toad's Turnpike | 000A |
+| Kalimari Desert | 000B |
+| Sherbert Land | 000C |
+| Rainbow Road | 000D |
+| Wario Stadium | 000E |
+| Block Fort | 000F |
+| Skyscraper | 0010 |
+| Double Deck | 0011 |
+| DK's Jungle Parkway | 0012 |
+| Big Donut | 0013 |
+
 # In game timers and the “heartbeat” of Mario Kart 64
 
 An 8 bit clock through 0-255 every few seconds is stored at 8018D3FF.  A 32 bit clock appears to be stored at 800DC598.  Either clock can be queried with conditional codes for making something happen every so often.
