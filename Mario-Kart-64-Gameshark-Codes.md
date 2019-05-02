@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Cup and course randomizer](#randocup)
+* [Course Randomizer](#randocup)
 
 * [Random points awarded in GP mode](#randopoints)
 
@@ -27,7 +27,7 @@
   
 <a name="randocup"/>
 
-# Cup and course randomizer
+# Course Randomizer
 
 Play a GP cup with four random courses or VS. mode with random courses.  How it works is I mapped out where in RAM the grand prix course order is stored, and then used a bunch of random number generator queries to scramble the Mushroom Cup.  The first line of code forces you to play the Mushroom Cup and the rest of it is random number generator queries to scramble the Mushroom Cup's course order.
 
