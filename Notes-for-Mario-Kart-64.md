@@ -3,6 +3,7 @@
     RAM = ROM - 0xC00
     ROM = RAM + 0xC00
 
+Hex calculator: https://www.calculator.net/hex-calculator.html
 
 # In game timers and the “heartbeat” of Mario Kart 64
 
