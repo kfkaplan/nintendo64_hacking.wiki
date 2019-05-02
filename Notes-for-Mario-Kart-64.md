@@ -1,3 +1,8 @@
+# Offset between RAM and ROM
+
+    RAM = ROM - 0xC00
+    ROM = RAM + 0xC00
+
 
 # In game timers and the “heartbeat” of Mario Kart 64
 
