@@ -1,5 +1,7 @@
 # Table of contents
 
+* [Cup and course randomizer](#randocup)
+
 * [Random points awarded in GP mode](#randopoints)
 
 * [Randomly Scaled Tracks](#randoscale)
@@ -23,6 +25,137 @@
   * [Music in 3 and 4 Player Mode](#multiplayermusic)
   * [Music Bug Fix](#musicfix)
   
+<a name="randocup"/>
+
+# Cup and course randomizer
+
+Play a GP cup with four random courses or VS. mode with random courses.  How it works is I mapped out where in RAM the grand prix course order is stored, and then used a bunch of random number generator queries to scramble the Mushroom Cup.  The first line of code forces you to play the Mushroom Cup and the rest of it is random number generator queries to scramble the Mushroom Cup's course order.
+
+Notes on the random number generator: https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#querying-the-random-number-generator-to-trigger-random-events
+
+Notes on modifying a Cup's courses: https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#cup-courses
+
+    8018EE09 0000
+    D02BA290 0099
+    810F2BB4 0000
+    D02BA290 0001
+    810F2BB4 0001
+    D02BA290 0002
+    810F2BB4 0002
+    D02BA290 0003
+    810F2BB4 0003
+    D02BA290 0004
+    810F2BB4 0004
+    D02BA290 0005
+    810F2BB4 0005
+    D02BA290 0006
+    810F2BB4 0006
+    D02BA290 0007
+    810F2BB4 0007
+    D02BA290 0008
+    810F2BB4 0008
+    D02BA290 0009
+    810F2BB4 0009
+    D02BA290 000A
+    810F2BB4 000A
+    D02BA290 000B
+    810F2BB4 000B
+    D02BA290 000C
+    810F2BB4 000C
+    D02BA290 000D
+    810F2BB4 000D
+    D02BA290 000E
+    810F2BB4 0012
+    D02BA290 0010
+    810F2BB6 0000
+    D02BA290 0011
+    810F2BB6 0001
+    D02BA290 0012
+    810F2BB6 0002
+    D02BA290 0013
+    810F2BB6 0003
+    D02BA290 0014
+    810F2BB6 0004
+    D02BA290 0015
+    810F2BB6 0005
+    D02BA290 0016
+    810F2BB6 0006
+    D02BA290 0017
+    810F2BB6 0007
+    D02BA290 0018
+    810F2BB6 0008
+    D02BA290 0019
+    810F2BB6 0009
+    D02BA290 001A
+    810F2BB6 000A
+    D02BA290 001B
+    810F2BB6 000B
+    D02BA290 001C
+    810F2BB6 000C
+    D02BA290 001D
+    810F2BB6 000D
+    D02BA290 001E
+    810F2BB6 0012
+    D02BA290 0020
+    810F2BB8 0000
+    D02BA290 0021
+    810F2BB8 0001
+    D02BA290 0022
+    810F2BB8 0002
+    D02BA290 0023
+    810F2BB8 0003
+    D02BA290 0024
+    810F2BB8 0004
+    D02BA290 0025
+    810F2BB8 0005
+    D02BA290 0026
+    810F2BB8 0006
+    D02BA290 0027
+    810F2BB8 0007
+    D02BA290 0028
+    810F2BB8 0008
+    D02BA290 0029
+    810F2BB8 0009
+    D02BA290 002A
+    810F2BB8 000A
+    D02BA290 002B
+    810F2BB8 000B
+    D02BA290 002C
+    810F2BB8 000C
+    D02BA290 002D
+    810F2BB8 000D
+    D02BA290 002E
+    810F2BB8 0012
+    D02BA290 0030
+    810F2BBA 0000
+    D02BA290 0031
+    810F2BBA 0001
+    D02BA290 0032
+    810F2BBA 0002
+    D02BA290 0033
+    810F2BBA 0003
+    D02BA290 0034
+    810F2BBA 0004
+    D02BA290 0035
+    810F2BBA 0005
+    D02BA290 0036
+    810F2BBA 0006
+    D02BA290 0037
+    810F2BBA 0007
+    D02BA290 0038
+    810F2BBA 0008
+    D02BA290 0039
+    810F2BBA 0009
+    D02BA290 003A
+    810F2BBA 000A
+    D02BA290 003B
+    810F2BBA 000B
+    D02BA290 003C
+    810F2BBA 000C
+    D02BA290 003D
+    810F2BBA 000D
+    D02BA290 003E
+    810F2BBA 0012
 
 <a name="randopoints"/>
 
