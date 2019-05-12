@@ -65,6 +65,8 @@ Notes on modifying a Cup's courses: https://github.com/kfkaplan/nintendo64_hacki
     D02BA290 00BD
     810F2BB4 000D
     D02BA290 00BE
+    810F2BB4 000E
+    D02BA290 00BF
     810F2BB4 0012
     D02BA290 00C0
     810F2BB6 0000
@@ -95,6 +97,8 @@ Notes on modifying a Cup's courses: https://github.com/kfkaplan/nintendo64_hacki
     D02BA290 00CD
     810F2BB6 000D
     D02BA290 00CE
+    810F2BB6 000E
+    D02BA290 00CF
     810F2BB6 0012
     D02BA290 00E0
     810F2BB8 0000
@@ -125,6 +129,8 @@ Notes on modifying a Cup's courses: https://github.com/kfkaplan/nintendo64_hacki
     D02BA290 00ED
     810F2BB8 000D
     D02BA290 00EE
+    810F2BB8 000E
+    D02BA290 00EF
     810F2BB8 0012
     D02BA290 00F0
     810F2BBA 0000
@@ -155,6 +161,8 @@ Notes on modifying a Cup's courses: https://github.com/kfkaplan/nintendo64_hacki
     D02BA290 00FD
     810F2BBA 000D
     D02BA290 00FE
+    810F2BBA 000E
+    D02BA290 00FF
     810F2BBA 0012
 
 <a name="randopoints"/>
