@@ -173,7 +173,11 @@ Setting to D0 turns on AI and human status for an AI that does not cheat and can
 
 Rough notes (in progress)
 
-800F6991 0040 turns P1 invisible and unable to use items, as if they were a bomb.
+800F6991 0040 turns P1 into a bomb and unable to use items.  Normally 800F6991 is 0010.  Not sure what that does but setting it to 0000 has it go straight back to being 0010.  The bomb will not render unless in 3 or 4P VS mode.  You can run into other characters to blow them up.  Once you do that 800F6990 gets set to 0070 which means you are human AND CPU controlled and can't move.  800F6991 then gets set to 0000.
+
+800F6990: D8 10 00 0A 00 01 00 00 -- Finish line camera
+800F6990: D8 10 00 5B 00 01 00 00 -- Demo cam after finish line
+800F6998: 00 03
 
 # Steering:
 
