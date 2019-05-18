@@ -170,6 +170,11 @@ Setting to D0 turns on AI and human status for an AI that does not cheat and can
 | 02 (2) | Race startup sequence drive to the starting line |
 | 01 (1) | Character is invisible / a bomb |
 
+
+Rough notes (in progress)
+
+800F6991 0040 turns P1 invisible and unable to use items, as if they were a bomb.
+
 # Steering:
 
 800F6A50 is a signed 1 byte float for player 1 that controls causes the kart to steer, with values similar to those found in the control stick activators.  It might be related to "AB" spinning where you hold the breaks, gas, and turn all the same time and spin around fast.  The other players presumably have the same byte separated by 0DD8 in memory like all the other state and state activators.  I will make a table later.  This will probably be useful for making bots that randomly turn, without the need to use control stick activators.
