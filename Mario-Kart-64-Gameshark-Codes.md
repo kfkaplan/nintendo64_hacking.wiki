@@ -1,5 +1,7 @@
 # Table of contents
 
+* [Cup Course Customizer](#cupcoursecustom)
+
 * [Course Randomizer](#randocup)
 
 * [Random points awarded in GP mode](#randopoints)
@@ -25,6 +27,17 @@
   * [Music in 3 and 4 Player Mode](#multiplayermusic)
   * [Music Bug Fix](#musicfix)
   
+
+<a name="cupcoursecustom"/>
+
+# Cup Course Customizer
+
+I have created a little online utility that generates Gameshark codes to customize the cups and courses in the game.  It also lets you set the number of courses per cup.  If you want more than 4 courses per cup, you can only play 1 cup, but you can play up to 16 courses for an All Cups Tour.
+
+Link to the cup course customizer: https://kfkaplan.github.io/nintendo64_hacking/mario_kart_64_cup_builder.html
+
+This is based on my notes on modifying a Cup's courses: https://github.com/kfkaplan/nintendo64_hacking/wiki/Notes-for-Mario-Kart-64#cup-courses
+
 <a name="randocup"/>
 
 # Course Randomizer
