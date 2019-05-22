@@ -32,7 +32,7 @@
 
 # Cup Course Customizer
 
-I have created a little online utility that generates Gameshark codes to customize the cups and courses in the game.  It also lets you set the number of courses per cup.  If you want more than 4 courses per cup, you can only play 1 cup, but you can play up to 16 courses for an All Cups Tour.
+I have created a little online javascript utility that generates Gameshark codes to customize the cups and courses in the game.  It should work in any browser.  It also lets you set the number of courses per cup.  If you want more than 4 courses per cup, you can only play 1 cup, but you can play up to 16 courses for an All Cups Tour.
 
 Link to the cup course customizer: https://kfkaplan.github.io/nintendo64_hacking/mario_kart_64_cup_builder.html
 
