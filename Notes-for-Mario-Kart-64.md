@@ -481,6 +481,21 @@ More detailed notes at 80165F5F
 |?? = 0B| item used, item box scrolls back up and out of sight |
 |?? = 00| looks like it zeros out after that |
 |?? = 08| after item is used, the “final” step? |
+|?? = 32| Item stays in place, at least for golden mushroom, appears to make box flash |
+|?? = 28| Flashing between triple to double mushroom or double mushroom to single mushroom|
+|?? = 14| Play animation of Boo stealing item, item still in inventory|
+|?? = 1E| Play animation of Boo stealing item and box disappears, item still in inventory|
+|?? = 1F| Box disappears, item still in inventory|
+
+
+Notes on 80165F8D.  This memory address appears to have something to do with when an item is loaded.
+
+| 80165F8D 00?? | Description | 
+| ?? = 00 | When you have no item, if you had item and set this value, item will be used up but box will stay |
+| ?? = 01 | When you use an item, will immediately load another item |
+| ?? = 03 | You have an item |
+
+
 
 But what happens when Z is pressed?  I still can't figure it out.  Below are some notes on my attempt to make sense of how spawning an item adds to the giant object array.
 
