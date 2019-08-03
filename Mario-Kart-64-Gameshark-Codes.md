@@ -66,7 +66,7 @@ No trophy music (by Triclon)
 
 # CPUs endlessly spawn items
 
-This is the opposite of Parasyte's "CPU Racers Never Use Items" code. CPUs always spawn items, and turn the track into a banana and fake item box filled mess.
+This is the opposite of Parasyte's "CPU Racers Never Use Items" code. CPUs always spawn items, and turn the track into a banana and fake item box filled mess.  Combine with the "Always get item ??" code to make the CPUs constantly spawn a single item (such as fake item boxes).
 
 Watch the videos:
 
