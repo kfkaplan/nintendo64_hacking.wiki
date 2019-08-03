@@ -1,5 +1,9 @@
 # Table of contents
 
+* [Disable music](#disablemusic)
+
+* [CPU racers endlessly spawn items](#cpuspamitems)
+
 * [Always get item ??](#alwaysgetitem)
 
 * [Cup Course Customizer](#cupcoursecustom)
@@ -29,6 +33,54 @@
   * [Music in 3 and 4 Player Mode](#multiplayermusic)
   * [Music Bug Fix](#musicfix)
   
+<a name="disablemusic"/>
+
+# Disable music
+
+Disables nearly all the music in the game.  Some item jingles like the lightning bolt, ghost, and stars in multiplayer still play music, but the rest of it is completely disabled.
+
+```
+Set music volume to zero (by Triclon)
+811930D0 0000
+811930D2 0000
+811930D4 0000
+811930D6 0000
+
+No race starting sound effects (by HyperHacker?)
+803B03CB 0000
+
+No star jingle (by Triclon)
+803B03CE 0000
+
+No GP results screen music (by Triclon)
+803B0410 0000
+
+No music when you lose GP mode and have to restart a race and no music for VS and battle modes mode results screen (by Triclon)
+813B03CC 0000
+
+No trophy music (by Triclon)
+803B03D3 0000
+```
+
+<a name="cpuspamitems"/>
+
+# CPUs endlessly spawn items
+
+This is the opposite of Parasyte's "CPU Racers Never Use Items" code. CPUs always spawn items, and turn the track into a banana and fake item box filled mess.
+
+Watch the videos:
+
+https://youtu.be/CK8GFcHUpU4
+
+https://youtu.be/TxiHyRX-1xc
+
+```
+8101ACE0 2400
+8101ACF0 2400
+8101AD08 2400
+8101AD20 2400
+```
+
 <a name="alwasygetitem"/>
 
 # Always get item ??
