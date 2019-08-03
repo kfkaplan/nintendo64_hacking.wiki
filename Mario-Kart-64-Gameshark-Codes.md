@@ -1,5 +1,7 @@
 # Table of contents
 
+* [Always get item ??](#alwaysgetitem)
+
 * [Cup Course Customizer](#cupcoursecustom)
 
 * [Course Randomizer](#randocup)
@@ -27,6 +29,34 @@
   * [Music in 3 and 4 Player Mode](#multiplayermusic)
   * [Music Bug Fix](#musicfix)
   
+<a name="alwasygetitem"/>
+
+# Always get item ??
+
+This code preempts the game's random item generation so that you always get item ??.  This modifies the second to last line in the "Get Random Item" function's ASM (documented here: https://github.com/abitalive/MarioKart64/blob/master/Notes/item_rng.txt) where the register $v0 stores the random item returned.
+
+```
+8107AF34 2402
+8107AF36 00??
+
+??=
+00: Nothing
+01: Single Banana
+02: Multi Bananas
+03: Single Green Shell
+04: Triple Green Shell
+05: Single Red Shell
+06: Triple Red Shell
+07: Blue Shell
+08: Lightning Bolt
+09: Fake Item Box
+0A: Star
+0B: Ghost
+0C: Single Mushroom
+0D: Two Mushrooms
+0E: Three Mushrooms
+0F: Super Mushroom
+```
 
 <a name="cupcoursecustom"/>
 
