@@ -91,6 +91,20 @@ Multiple activators with the same 80 or 81 memory write but pointing to differen
 
 Note that the RNG initializes to the value of the selected character (Mario = 0x0000) at the start of a Grand Prix cup.
 
+# Querying if game is in menu/paused or if race/battle is happening (in multiplayer only)
+
+This is useful for codes that you only want to execute while the game is in menu/paused or if a race/battle is happening in multiplayer.  I need to find a more universal code for single player and multiplayer.
+
+If in menu or paused...
+    D015A788 00??
+    D115A788 ????
+
+If race/battle is running...
+    D215A788 00??
+    D315A788 ????
+
+
+
 # States and State Activators
 
 Players/CPUs are separated by 0DD8 or 3544 bytes in memory.  I have calculated the memory locations for all Players/CPUS.  States add together.
